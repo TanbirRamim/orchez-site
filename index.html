@@ -35,7 +35,7 @@
       var d = document.documentElement;
       d.className += ' js';
       try {
-        var t = localStorage.getItem('orchez-theme');
+        var t = localStorage.getItem('orchez-theme-v2');
         if (t === 'light' || t === 'dark') d.setAttribute('data-theme', t);
       } catch (e) {}
     })();
@@ -105,6 +105,7 @@
           <p class="lead">Orchez turns one sentence into a small team of AI agents, each with a job card you can read and edit. They share one board, review each other's work and fix what comes back. It all runs on your computer, with the AI you already use.</p>
           <div class="hero-actions">
             <div class="term" role="group" aria-label="Install and start Orchez">
+              <span class="term-head" aria-hidden="true">Terminal</span>
               <pre class="term-lines" id="install-cmd" tabindex="0"><code><span class="term-p" aria-hidden="true">$ </span>git clone<span class="term-br"> \
  </span> https://github.com/TanbirRamim/orchez
 <span class="term-p" aria-hidden="true">$ </span>cd orchez &amp;&amp; pnpm install &amp;&amp; pnpm start</code></pre>
@@ -116,7 +117,7 @@
             </div>
             <a class="btn btn-primary" href="https://github.com/TanbirRamim/orchez">View on GitHub</a>
           </div>
-          <p class="fine">Needs Node.js 22.13+, git and pnpm (no pnpm? run <code>corepack enable</code>). Then open <code>localhost:4317</code>. Tested on macOS.</p>
+          <p class="fine">Needs Node.js 22.13+, git and pnpm (no pnpm? run <code>corepack enable</code>). Then open <code>localhost:4317</code>. Tested on macOS and Linux.</p>
           <p class="sr-only" aria-live="polite" id="copy-status"></p>
         </div>
 
@@ -143,7 +144,7 @@
             </div>
           </div>
           <figcaption class="stage-foot">
-            <span class="label">The Orchez app, start to finish: 4 agents, 4 tasks, every task reviewed<span class="sr-only">. The video shows four agents taking tasks from a shared board, a reviewer sending one back with notes, the fix, and every task ending up done.</span></span>
+            <span class="label">A real run with Claude Code: 4 agents, 6 tasks, 90 seconds, sped up<span class="sr-only">. The video shows four agents taking tasks from a shared board, you asking the team for phone-sized squares while they work, a merge conflict being fixed, every task reviewed, and the run ending with all six tasks done.</span></span>
             <button class="play-toggle" type="button" id="play-toggle" hidden>
               <svg class="i-pause" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2.5 1.5v7M7.5 1.5v7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
               <svg class="i-play" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2.5 1.4v7.2L8.6 5Z" fill="currentColor"/></svg>
@@ -169,7 +170,7 @@
               <p>Write what you want done in a sentence or two, the way you'd brief a friend who's good at it. Pick which AI does the work and how big the team should be, or let Orchez decide.</p>
             </div>
             <figure class="figure reveal">
-              <div class="shot shot-pad"><img src="/assets/media/composer.webp" width="1380" height="940" alt="The New job screen in Orchez. The job reads: Make a tic-tac-toe game in a single HTML file. Claude Code (your subscription) is selected and team size is set to let it decide, next to a Propose a team button and four example jobs." loading="lazy" decoding="async"></div>
+              <div class="shot shot-pad bleed"><img src="/assets/media/composer.webp" width="1288" height="925" alt="The New job screen in Orchez. The job reads: Make a tic-tac-toe game in a single HTML file. Two players take turns, it shows whose turn it is, detects wins and draws, and has a restart button. Claude Code (your subscription) is selected, team size is set to let it decide, and there is a Propose a team button above four example jobs." loading="lazy" decoding="async"></div>
               <figcaption class="label">New job: plain words in, a proposed team out</figcaption>
             </figure>
           </li>
@@ -187,11 +188,8 @@
               </ul>
             </div>
             <figure class="figure reveal">
-              <div class="stack">
-                <div class="shot shot-pad"><img src="/assets/media/team.webp" width="1664" height="856" alt="The Team tab with four agents: Builder, Tester, Reviewer and Designer. Each card shows a one-sentence summary, why the agent is on the team, and its status." loading="lazy" decoding="async"></div>
-                <div class="stack-over"><img src="/assets/media/card.webp" width="1242" height="1560" alt="Builder's job card, revision 2, saved in .team/agents/builder.md, with editable fields for its summary, why it's needed, what it does, rules, hand-offs and done-when criteria." loading="lazy" decoding="async"></div>
-              </div>
-              <figcaption class="label">Cards are Markdown files in <code>.team/agents/</code>, versioned with git</figcaption>
+              <div class="shot bleed"><img src="/assets/media/card.webp" width="1240" height="1125" alt="Game Logic Builder's job card, revision 1, saved in .team/agents/game-logic.md. In one sentence: writes the rules of the game, the board, turns, win checks and draw checks. It does four things, from tracking the nine squares to resetting the game, and its rules say it owns only the game logic section of index.html and must not touch the page layout." loading="lazy" decoding="async"></div>
+              <figcaption class="label">The card the planner wrote, saved as <code>.team/agents/game-logic.md</code></figcaption>
             </figure>
           </li>
 
@@ -203,11 +201,8 @@
               <p>Every step shows up in the activity feed. Pause, send the team a message or stop whenever you like.</p>
             </div>
             <figure class="figure reveal">
-              <div class="stack">
-                <div class="shot shot-pad"><img src="/assets/media/board.webp" width="1250" height="290" alt="The shared task board with four columns: Final check in To do, a task in Working on its second round, a task In review, and one Done." loading="lazy" decoding="async"></div>
-                <div class="stack-over feed"><img src="/assets/media/stepin.webp" width="530" height="196" alt="The activity feed: the Reviewer is reviewing T1, you tell everyone to keep it plain CSS with no frameworks, and the Reviewer approves T1." loading="lazy" decoding="async"></div>
-              </div>
-              <figcaption class="label">To do, Working, In review, Done, plus a message from you</figcaption>
+              <div class="shot bleed bleed-wide"><img src="/assets/media/board.webp" width="1272" height="500" alt="The shared task board mid-run. To do: Play through the game, and Final check against the job. Working: Connect the page to the rules. In review: Write play-through scenarios, with the note Wrote TEST-NOTES.md with 12 scenarios. Done: Write the game rules, and Build the page and styling." loading="lazy" decoding="async"></div>
+              <figcaption class="label">Mid-run: two tasks done, one in review, one being built</figcaption>
             </figure>
           </li>
 
@@ -215,15 +210,12 @@
             <div class="step-copy reveal">
               <p class="label step-index">04 Review loop</p>
               <h3>Nothing counts until it's reviewed</h3>
-              <p>Finished work goes to a reviewer, who checks it against the card's "done when" list. Changes go back with notes, and the agent fixes them.</p>
+              <p>Finished work goes to a reviewer, who checks it against the card's "done when" list. Changes go back with notes, and the agent fixes them. Reviewers also say what they couldn't check.</p>
               <p>If a task bounces back too often (twice by default), it moves to <strong>Needs you</strong> with the reviewer's notes, so you decide what happens next.</p>
             </div>
             <figure class="figure reveal">
-              <div class="shot split">
-                <div><img src="/assets/media/review-card.webp" width="430" height="310" alt="Task T1, Build the board and turn logic, back in Working with a Round 2 badge." loading="lazy" decoding="async"></div>
-                <div><img src="/assets/media/review-feed.webp" width="716" height="300" alt="The activity feed: the Reviewer reviews T1, asks for changes because it needs one more pass, and the Builder starts fixing T1." loading="lazy" decoding="async"></div>
-              </div>
-              <figcaption class="label">Sent back with notes, fixed, reviewed again</figcaption>
+              <div class="shot bleed bleed-end"><img src="/assets/media/review.webp" width="1168" height="694" alt="The end of the run. Play through the game and Final check against the job are in Done. In the activity feed the Reviewer tells you: Game approved on code review. Nobody has run it in a browser, so please do one quick click-through (win, draw, Restart) before sharing. Then: Every task is done." loading="lazy" decoding="async"></div>
+              <figcaption class="label">The final check: approved, with what nobody has tested yet</figcaption>
             </figure>
           </li>
         </ol>
@@ -234,7 +226,7 @@
       <div class="wrap">
         <header class="section-head reveal">
           <p class="label">Bring your own AI</p>
-          <h2 class="h2" id="ai-title">Use the AI you already have. <span class="quiet">Orchez doesn't sell AI or sit between you and your provider.</span></h2>
+          <h2 class="h2" id="ai-title">Use the AI you already have. <span class="quiet">Orchez doesn't resell it or sit in between.</span></h2>
         </header>
 
         <div class="providers reveal">
@@ -354,6 +346,7 @@
         <header class="section-head reveal">
           <p class="label">FAQ</p>
           <h2 class="h2" id="faq-title">Straight answers.</h2>
+          <p class="faq-more">Not covered here? Ask in <a href="https://github.com/TanbirRamim/orchez/discussions/categories/q-a">Discussions</a> or read the <a href="https://github.com/TanbirRamim/orchez#readme">README</a>.</p>
         </header>
 
         <div class="faq reveal">
@@ -383,7 +376,7 @@
           </details>
           <details>
             <summary>Does it work on Windows?</summary>
-            <p>We don't know yet. It's tested on macOS, and the test suite also runs on Linux in CI. Finding out what breaks on Windows is <a href="https://github.com/TanbirRamim/orchez/issues/7">an open issue</a>, if you'd like to help.</p>
+            <p>We don't know yet. It's tested on macOS and Linux, not on Windows. Finding out what breaks there is <a href="https://github.com/TanbirRamim/orchez/issues/7">an open issue</a>, if you'd like to help.</p>
           </details>
         </div>
       </div>
@@ -395,6 +388,7 @@
         <p class="lead">Clone it, start it, and describe something you'd like done.</p>
         <div class="hero-actions">
           <div class="term" role="group" aria-label="Install and start Orchez">
+              <span class="term-head" aria-hidden="true">Terminal</span>
               <pre class="term-lines" id="install-cmd-2" tabindex="0"><code><span class="term-p" aria-hidden="true">$ </span>git clone<span class="term-br"> \
  </span> https://github.com/TanbirRamim/orchez
 <span class="term-p" aria-hidden="true">$ </span>cd orchez &amp;&amp; pnpm install &amp;&amp; pnpm start</code></pre>

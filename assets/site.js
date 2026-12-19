@@ -18,7 +18,7 @@
       var meta = document.querySelector('meta[name="theme-color"]');
       if (meta) meta.setAttribute('content', next === 'light' ? '#fbfbfa' : '#09090a');
       try {
-        localStorage.setItem('orchez-theme', next);
+        localStorage.setItem('orchez-theme-v2', next);
       } catch (e) {}
       setToggleLabel();
     });
