@@ -1,40 +1,43 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Orchez demo: a recorded real run</title>
-  <meta name="description" content="Replay a real Orchez run: four AI agents planned from one sentence build a tic-tac-toe game on a shared board, review each other and finish in 11 turns. Scrub the timeline, open the job cards, read every message.">
+  <title>Orchez demo: replay a real run</title>
+  <meta name="description" content="Replay a real Orchez run in the app itself: four AI agents planned from one sentence build a tic-tac-toe game on a shared board, review each other and finish in 11 turns. Scrub the timeline, open the job cards, read every message.">
   <link rel="canonical" href="https://orchez.tanbirramim.com/demo/">
-  <meta name="theme-color" content="#09090a">
-  <meta name="color-scheme" content="dark light">
-  <meta name="author" content="Tanbir Ramim">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Orchez">
   <meta property="og:url" content="https://orchez.tanbirramim.com/demo/">
-  <meta property="og:title" content="Orchez demo: a recorded real run">
+  <meta property="og:title" content="Orchez demo: replay a real run">
   <meta property="og:description" content="Replay a real run: four AI agents, six tasks, one shared board. Scrub the timeline and open the job cards.">
   <meta property="og:image" content="https://orchez.tanbirramim.com/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="The Orchez app showing a task board with To do, Working, In review and Done columns.">
+  <meta property="og:image:alt" content="The Orchez app showing a shared task board and an activity feed.">
   <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" crossorigin href="/demo/assets/index-DMER5B5Z.css">
+  <script type="module" crossorigin src="/demo/assets/index-Cl4WPA65.js"></script>
+  <meta name="theme-color" content="#fafaf9">
+  <meta name="color-scheme" content="light dark">
+  <meta name="author" content="Tanbir Ramim">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
   <script>
     (function () {
-      try {
-        var t = localStorage.getItem('orchez-theme-v2');
-        if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
-        if (t === 'light') document.querySelector('meta[name="theme-color"]').setAttribute('content', '#fbfbfa');
-      } catch (e) {}
+      var d = document.documentElement, t;
+      d.className += ' js';
+      try { t = localStorage.getItem('orchez-theme-v2'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark') t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      d.setAttribute('data-theme', t);
+      document.querySelector('meta[name="theme-color"]').setAttribute('content', t === 'dark' ? '#0a0a0b' : '#fafaf9');
     })();
   </script>
   <link rel="preload" href="/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
-  <script type="module" crossorigin src="/demo/assets/index-CbNgr6xa.js"></script>
-  <link rel="stylesheet" crossorigin href="/demo/assets/index-B0sytup0.css">
+  <link rel="stylesheet" href="/assets/site.css">
+  <script src="/assets/site.js" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -50,112 +53,176 @@
   }
   </script>
 </head>
-<body class="dm">
-  <a class="dm-skip" href="#replay">Skip to the replay</a>
-
-  <header class="dm-nav">
-    <div class="dm-wrap dm-nav-inner">
-      <a class="dm-brand" href="/" aria-label="Orchez home">
+<body class="dm page">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="logo" href="/" aria-label="Orchez home">
         <svg width="24" height="24" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7.5" class="mark-bg"/><path d="M18.51 7.78A8.6 8.6 0 0 1 24.38 17.93M21.87 22.29A8.6 8.6 0 0 1 10.13 22.29M7.62 17.93A8.6 8.6 0 0 1 13.49 7.78" class="mark-line"/><circle cx="16" cy="16" r="2.6" class="mark-dot"/></svg>
         <span>Orchez</span>
       </a>
-      <span class="dm-crumb dm-hide-sm" aria-hidden="true">/ demo</span>
-      <span class="dm-spacer"></span>
-      <button class="dm-icon" type="button" id="theme-toggle" aria-label="Switch to light theme">
-        <svg class="i-moon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 10.2A5.8 5.8 0 0 1 5.8 2.5a5.8 5.8 0 1 0 7.7 7.7Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
-        <svg class="i-sun" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3.05 3.05l1.13 1.13M11.82 11.82l1.13 1.13M3.05 12.95l1.13-1.13M11.82 4.18l1.13-1.13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-      </button>
-      <a class="dm-btn dm-btn-ghost dm-hide-sm" href="https://github.com/TanbirRamim/orchez">GitHub</a>
-      <a class="dm-btn dm-btn-primary" href="#install">Install</a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="/#how" data-page="how">How it works</a>
+        <a href="/demo/" data-page="demo" aria-current="page">Demo</a>
+        <a href="https://github.com/TanbirRamim/orchez#readme">Docs</a>
+        <a href="https://github.com/TanbirRamim/orchez/blob/main/CHANGELOG.md">Changelog</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-button" type="button" id="theme-toggle" aria-label="Switch theme">
+          <svg class="ico i-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+          <svg class="ico i-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        </button>
+        <a class="icon-button nav-gh" href="https://github.com/TanbirRamim/orchez" aria-label="Orchez on GitHub">
+          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+        </a>
+        <a class="button button-strong button-sm" href="/download/" data-page="download">Get Orchez</a>
+        <details class="navmenu">
+          <summary class="icon-button" aria-label="Menu"><svg class="ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg></summary>
+          <nav class="navmenu-pop" aria-label="Menu">
+            <a href="/#how">How it works</a>
+            <a href="/demo/">Demo</a>
+            <a href="/download/">Get Orchez</a>
+            <a href="https://github.com/TanbirRamim/orchez#readme">Docs</a>
+            <a href="https://github.com/TanbirRamim/orchez/blob/main/CHANGELOG.md">Changelog</a>
+            <a href="https://github.com/TanbirRamim/orchez">GitHub</a>
+          </nav>
+        </details>
+      </div>
     </div>
   </header>
 
   <main id="main">
-    <div class="dm-wrap">
-      <section class="dm-intro" aria-labelledby="demo-title">
-        <p class="dm-label">A recorded real run. Orchez runs on your computer; install to use it.</p>
-        <h1 id="demo-title">Watch a team build a game from one sentence</h1>
-        <p class="dm-lead">This is the Orchez app replaying a run from 19 December 2026, with Claude Code doing the work. Every card, note and message below is what the agents wrote. Scrub the timeline, switch tabs, and click an agent to read its job card.</p>
-        <p class="dm-lead">Prefer a video? <a href="/demo/orchez-demo.mp4">Watch the 2.5-minute walkthrough</a> (MP4, 6.5 MB, no sound). It follows a second real run from the first sentence to the finished game.</p>
-      </section>
+    <section class="demo-intro" aria-labelledby="demo-title">
+      <div class="wrap">
+        <h1 class="display demo-title" id="demo-title">Watch a team build a game from one sentence</h1>
+        <p class="lede">This is the Orchez app replaying a real run from 19 December 2026, with Claude Code doing the work. Every card, note and message is what the agents wrote. Scrub the timeline, switch tabs and click an agent to read its job card.</p>
+      </div>
+    </section>
 
+    <div class="dm-wrap">
       <div id="replay" tabindex="-1">
         <div id="demo-root"></div>
       </div>
     </div>
 
-    <section class="dm-after" aria-labelledby="about-title">
-      <div class="dm-wrap dm-grid">
-        <div>
-          <h2 id="about-title">About this recording</h2>
-          <p>The job was one sentence: <q>Make a tic-tac-toe game in a single HTML file. Two players take turns, it shows whose turn it is, detects wins and draws, and has a restart button.</q> Orchez asked Claude Code to plan a team for it, then ran that team.</p>
-          <dl class="dm-facts">
-            <dt>AI</dt><dd>Claude Code (Sonnet) through the <span class="dm-code">claude</span> command line, on a Claude subscription</dd>
-            <dt>Team</dt><dd>4 agents and 6 tasks, planned by Orchez</dd>
-            <dt>Turns</dt><dd>11 agent turns of a 16-turn budget</dd>
-            <dt>Time</dt><dd>90 seconds from Start to Done</dd>
-            <dt>Cost</dt><dd>Claude Code reported $0.45 for the 11 turns at API prices (the planning call isn't included)</dd>
-            <dt>Shell</dt><dd>Off, the default. Agents could read and write files but not run commands, so every review was done by reading the code.</dd>
-          </dl>
-          <p style="margin-top:20px">What the replay leaves out: the minutes the run sat in draft before Start was pressed are shortened, and the buttons that would change the run only explain that this is a recording.</p>
+    <section class="section" aria-labelledby="about-title">
+      <div class="wrap split">
+        <div class="sec-head">
+          <h2 class="h2" id="about-title">About this recording</h2>
+          <p class="lede">The job was one sentence: “Make a tic-tac-toe game in a single HTML file. Two players take turns, it shows whose turn it is, detects wins and draws, and has a restart button.” Orchez asked Claude Code to plan a team for it, then ran that team.</p>
+          <p class="demo-small">The replay shortens the minutes the run sat in draft before Start was pressed, and the buttons that would change the run only explain that this is a recording.</p>
         </div>
-        <div>
-          <h2 id="game-title">Play what the team made</h2>
-          <p>This is the <span class="dm-code">index.html</span> from the result folder, unchanged. The Reviewer asked for one click-through in a real browser before sharing, because nobody on the team could run it. That was done after the run: X wins, O wins, a draw, a win on the last square, Restart, and blocked moves all work.</p>
-          <div class="dm-game" id="game">
-            <div class="dm-game-load">
-              <div>
-                <p>The game loads on request, in a sandbox.</p>
-                <button type="button" id="game-load">Load the game</button>
-              </div>
-            </div>
+        <dl class="facts">
+          <div><dt>AI</dt><dd>Claude Code (Sonnet) through the <code>claude</code> command line, on a Claude subscription</dd></div>
+          <div><dt>Team</dt><dd>4 agents and 6 tasks, planned by Orchez</dd></div>
+          <div><dt>Turns</dt><dd>11 agent turns of a 16-turn budget</dd></div>
+          <div><dt>Time</dt><dd>90 seconds from Start to Done</dd></div>
+          <div><dt>Cost</dt><dd>Claude Code reported $0.45 for the 11 turns at API prices. The planning call isn’t included.</dd></div>
+          <div><dt>Shell</dt><dd>Off, the default. Agents could read and write files but not run commands, so every review was done by reading the code.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="game-title">
+      <div class="wrap split">
+        <div class="sec-head">
+          <h2 class="h2" id="game-title">Play what the team made</h2>
+          <p class="lede">This is the <code>index.html</code> from the result folder, unchanged.</p>
+          <p class="demo-small">Nobody on the team could run it, so the Reviewer asked for one click-through in a real browser before sharing. That was done after the run: X wins, O wins, a draw, a win on the last square, Restart and blocked moves all work.</p>
+        </div>
+        <div class="dm-game" id="game">
+          <img class="game-still" src="/demo/game.webp" width="960" height="960" loading="lazy" decoding="async" alt="The finished game partway through a match: X and O marks on the grid, “Player O’s turn” above it and a Restart button below.">
+          <div class="game-bar">
+            <p>A still of the game. Load it to play, in a sandbox.</p>
+            <button class="button button-strong button-sm" type="button" id="game-load">Load the game</button>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="dm-after" id="install" aria-labelledby="install-title" style="padding-top:0">
-      <div class="dm-wrap">
-        <h2 id="install-title">Run your own team</h2>
-        <p>Orchez is a free, MIT-licensed app that runs on your computer with the AI you already use. Claude Code on your subscription is the tested path; Codex, Antigravity, Ollama and API keys are built in but still experimental. It needs Node.js 22.13+, git and pnpm, and is tested on macOS and Linux.</p>
-        <pre class="dm-term" tabindex="0" aria-label="Install commands"><code>git clone https://github.com/TanbirRamim/orchez
-cd orchez &amp;&amp; pnpm install &amp;&amp; pnpm start</code></pre>
-        <p style="margin-top:16px">Then open <span class="dm-code">localhost:4317</span>. More in the <a href="https://github.com/TanbirRamim/orchez#quick-start">README</a>.</p>
+    <section class="section" aria-labelledby="video-title">
+      <div class="wrap split">
+        <div class="sec-head">
+          <h2 class="h2" id="video-title">Prefer a video?</h2>
+          <p class="lede">A 2.5-minute walkthrough follows a second real run from the first sentence to the finished game.</p>
+          <p class="demo-small">It was filmed before the app’s current design, so some screens look different.</p>
+        </div>
+        <nav class="links" aria-label="Walkthrough video">
+          <a href="https://youtu.be/2zaGCZpKDCE"><b>Watch on YouTube</b><span>2 min 33 s, no sound</span><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+          <a href="/demo/orchez-demo.mp4"><b>Download the MP4</b><span>6.5 MB</span><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></a>
+        </nav>
+      </div>
+    </section>
+
+    <section class="close" id="install" aria-labelledby="close-title">
+      <div class="wrap">
+        <h2 class="h2" id="close-title">Run your own team</h2>
+        <p class="lede">Orchez is free and runs on your computer with the AI you already use. Claude Code on your subscription is the tested path.</p>
+        <div class="get" data-os="macos">
+<div class="get-actions"><div class="command" role="group" aria-label="Command">
+  <code class="command-text" id="demo-cmd"><span class="command-p" aria-hidden="true">$</span> npx orchez serve</code>
+  <button class="command-copy" type="button" data-copy="demo-cmd" aria-label="Copy the command"><svg class="ico i-copy" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><svg class="ico i-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
+</div>
+<a class="button button-quiet" href="/download/#macos">All platforms <svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></div>
+<p class="get-note">Needs Node.js 22.13 or newer, and git. Tested on macOS. The desktop app is coming soon. <a href="https://github.com/TanbirRamim/orchez/releases">Watch releases</a></p>
+</div>
       </div>
     </section>
   </main>
 
-  <footer class="dm-foot">
-    <div class="dm-wrap">
-      Orchez is built by <a href="https://tanbirramim.com">Tanbir Ramim</a>. MIT License. Also by Tanbir: <a href="https://tanbirramim.github.io/open-source-radar/">Open Source Radar</a>. <a href="/">Back to the home page</a>.
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="logo" href="/" aria-label="Orchez home">
+            <svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7.5" class="mark-bg"/><path d="M18.51 7.78A8.6 8.6 0 0 1 24.38 17.93M21.87 22.29A8.6 8.6 0 0 1 10.13 22.29M7.62 17.93A8.6 8.6 0 0 1 13.49 7.78" class="mark-line"/><circle cx="16" cy="16" r="2.6" class="mark-dot"/></svg>
+            <span>Orchez</span>
+          </a>
+          <p>Describe the job, meet your team. A free, open source app that runs a small team of AI agents on your own computer.</p>
+        </div>
+        <div>
+          <h2>Product</h2>
+          <ul>
+            <li><a href="/download/">Get Orchez</a></li>
+            <li><a href="/demo/">Demo</a></li>
+            <li><a href="https://github.com/TanbirRamim/orchez/blob/main/CHANGELOG.md">Changelog</a></li>
+            <li><a href="https://github.com/TanbirRamim/orchez/releases">Releases</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Project</h2>
+          <ul>
+            <li><a href="https://github.com/TanbirRamim/orchez">GitHub</a></li>
+            <li><a href="https://github.com/TanbirRamim/orchez/blob/main/CONTRIBUTING.md">Contributing</a></li>
+            <li><a href="https://github.com/TanbirRamim/orchez/blob/main/ROADMAP.md">Roadmap</a></li>
+            <li><a href="https://github.com/TanbirRamim/orchez/blob/main/KNOWN-ISSUES.md">Known issues</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Help</h2>
+          <ul>
+            <li><a href="https://github.com/TanbirRamim/orchez#readme">Docs</a></li>
+            <li><a href="https://github.com/TanbirRamim/orchez/discussions">Discussions</a></li>
+            <li><a href="https://github.com/TanbirRamim/orchez/issues/new/choose">Report an issue</a></li>
+            <li><a href="https://github.com/TanbirRamim/orchez/blob/main/SECURITY.md">Security</a></li>
+          </ul>
+        </div>
+      </div>
+      <p class="footer-base">Built by <a href="https://tanbirramim.com">Tanbir Ramim</a>. MIT License. Also by Tanbir: <a href="https://tanbirramim.github.io/open-source-radar/">Open Source Radar</a>, beginner issues from active projects.</p>
     </div>
   </footer>
-
+<script type="application/json" id="platforms-data">{"$comment":"What works where. Edit this file, run `node scripts/build.mjs`, commit the result. Statuses: available, beta, untested, coming. See README.md.","version":"0.1.1","releasesUrl":"https://github.com/TanbirRamim/orchez/releases","sourceUrl":"https://github.com/TanbirRamim/orchez#readme","kinds":{"desktop":{"name":"Desktop app","blurb":"A window with Orchez inside. No terminal, no Node.js to install."},"terminal":{"name":"Terminal","blurb":"One command starts Orchez, then you use it in your browser.","command":"npx orchez serve","requires":"Node.js 22.13 or newer, and git"}},"platforms":[{"id":"macos","name":"macOS","terminal":{"status":"available","note":"Tested on macOS with Node.js 22.13 and 24."},"desktop":{"status":"coming","note":"Being built now. Releases will list it when it's ready.","downloads":[{"label":"Apple silicon","file":".dmg","url":null},{"label":"Intel","file":".dmg","url":null}]}},{"id":"windows","name":"Windows","terminal":{"status":"untested","note":"Nobody has tried it on Windows yet. It might work.","issue":"https://github.com/TanbirRamim/orchez/issues/7"},"desktop":{"status":"coming","note":"Planned after the macOS build.","downloads":[{"label":"Installer","file":".exe","url":null}]}},{"id":"linux","name":"Linux","terminal":{"status":"beta","note":"The test suite runs on Ubuntu for every change. A full run by hand hasn't been done yet."},"desktop":{"status":"coming","note":"Planned after the macOS build.","downloads":[{"label":"AppImage","file":".AppImage","url":null},{"label":"Debian, Ubuntu","file":".deb","url":null}]}}]}</script>
+  <script type="module" src="/assets/os.mjs"></script>
   <script>
-    (function () {
-      var root = document.documentElement;
-      var toggle = document.getElementById('theme-toggle');
-      var label = function () {
-        toggle.setAttribute('aria-label', root.getAttribute('data-theme') === 'light' ? 'Switch to dark theme' : 'Switch to light theme');
-      };
-      label();
-      toggle.addEventListener('click', function () {
-        var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
-        root.setAttribute('data-theme', next);
-        document.querySelector('meta[name="theme-color"]').setAttribute('content', next === 'light' ? '#fbfbfa' : '#09090a');
-        try { localStorage.setItem('orchez-theme-v2', next); } catch (e) {}
-        label();
-      });
-      document.getElementById('game-load').addEventListener('click', function () {
-        var box = document.getElementById('game');
-        var f = document.createElement('iframe');
-        f.src = '/demo/tic-tac-toe.html';
-        f.title = 'The tic-tac-toe game the team wrote';
-        f.setAttribute('sandbox', 'allow-scripts');
-        box.replaceChildren(f);
-        f.focus();
-      });
-    })();
+    document.getElementById('game-load').addEventListener('click', function () {
+      var box = document.getElementById('game');
+      var f = document.createElement('iframe');
+      f.src = '/demo/tic-tac-toe.html';
+      f.title = 'The tic-tac-toe game the team wrote';
+      f.setAttribute('sandbox', 'allow-scripts');
+      box.replaceChildren(f);
+      f.focus();
+    });
   </script>
 </body>
 </html>

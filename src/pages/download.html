@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Get Orchez for macOS, Windows and Linux</title>
+  <meta name="description" content="Get Orchez, free and open source. Run it from a terminal with npx orchez serve, with install steps for macOS, Windows and Linux, and see where the desktop app stands on each system.">
+  <link rel="canonical" href="https://orchez.tanbirramim.com/download/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Orchez">
+  <meta property="og:url" content="https://orchez.tanbirramim.com/download/">
+  <meta property="og:title" content="Get Orchez">
+  <meta property="og:description" content="Free and open source. Install steps for macOS, Windows and Linux, and what works on each.">
+  <meta property="og:image" content="https://orchez.tanbirramim.com/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Orchez: describe the job, meet your team.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Get Orchez">
+  <meta name="twitter:description" content="Free and open source. Install steps for macOS, Windows and Linux.">
+  <meta name="twitter:image" content="https://orchez.tanbirramim.com/og.png">
+<!--#include head -->
+</head>
+<body>
+<!--#include nav current="download" -->
+
+  <main id="main">
+    <section class="dl-hero" aria-labelledby="dl-title">
+      <div class="wrap">
+        <h1 class="display" id="dl-title">Get Orchez</h1>
+        <p class="lede">Free and open source, version <!--#platforms version -->. One command starts it, then you use it in your browser. Everything stays on your computer.</p>
+        <!--#platforms hero os="macos" id="dl" -->
+      </div>
+    </section>
+
+    <section class="dl-section" aria-labelledby="where-title">
+      <div class="wrap">
+        <header class="sec-head">
+          <h2 class="h2" id="where-title">What works where</h2>
+          <p class="lede">Only what has been tried is marked available. The rest says plainly where it stands.</p>
+        </header>
+        <div>
+          <!--#platforms matrix -->
+        </div>
+      </div>
+    </section>
+
+    <section class="dl-section" id="install" aria-labelledby="install-title">
+      <div class="wrap">
+        <header class="sec-head">
+          <h2 class="h2" id="install-title">Install</h2>
+        </header>
+        <!--#platforms tabs -->
+      </div>
+    </section>
+
+    <section class="dl-section" aria-labelledby="req-title">
+      <div class="wrap">
+        <header class="sec-head">
+          <h2 class="h2" id="req-title">Good to know</h2>
+        </header>
+        <dl class="req">
+          <div>
+            <dt>An AI to work with</dt>
+            <dd>Claude Code on your subscription is the tested path. Codex, Antigravity, Ollama and API keys are built in but still experimental. The offline Mock needs nothing.</dd>
+          </div>
+          <div>
+            <dt>Updates</dt>
+            <dd>To be sure you get the newest version, run <code>npx orchez@latest serve</code>. If you installed it globally, run <code>npm install -g orchez</code> again. <a href="https://github.com/TanbirRamim/orchez/blob/main/CHANGELOG.md">Changelog</a></dd>
+          </div>
+          <div>
+            <dt>From source</dt>
+            <dd>Clone the repo, then <code>pnpm install</code> and <code>pnpm start</code>. The <a href="https://github.com/TanbirRamim/orchez#readme">README</a> has the details.</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+  </main>
+
+<!--#include footer -->
+<!--#platforms json -->
+  <script type="module" src="/assets/os.mjs"></script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Orchez demo: replay a real run</title>
+  <meta name="description" content="Replay a real Orchez run in the app itself: four AI agents planned from one sentence build a tic-tac-toe game on a shared board, review each other and finish in 11 turns. Scrub the timeline, open the job cards, read every message.">
+  <link rel="canonical" href="https://orchez.tanbirramim.com/demo/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Orchez">
+  <meta property="og:url" content="https://orchez.tanbirramim.com/demo/">
+  <meta property="og:title" content="Orchez demo: replay a real run">
+  <meta property="og:description" content="Replay a real run: four AI agents, six tasks, one shared board. Scrub the timeline and open the job cards.">
+  <meta property="og:image" content="https://orchez.tanbirramim.com/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The Orchez app showing a shared task board and an activity feed.">
+  <meta name="twitter:card" content="summary_large_image">
+  <!--#platforms demo -->
+<!--#include head -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    "name": "Orchez walkthrough: a real run from one sentence to a finished game",
+    "description": "A real Orchez run: four AI agents planned from one sentence build a tic-tac-toe game on a shared board and review each other's work.",
+    "thumbnailUrl": "https://orchez.tanbirramim.com/og.png",
+    "uploadDate": "2026-12-19",
+    "duration": "PT2M33S",
+    "contentUrl": "https://orchez.tanbirramim.com/demo/orchez-demo.mp4",
+    "embedUrl": "https://www.youtube.com/embed/2zaGCZpKDCE",
+    "author": { "@type": "Person", "name": "Tanbir Ramim", "url": "https://tanbirramim.com" }
+  }
+  </script>
+</head>
+<body class="dm page">
+<!--#include nav current="demo" -->
+
+  <main id="main">
+    <section class="demo-intro" aria-labelledby="demo-title">
+      <div class="wrap">
+        <h1 class="display demo-title" id="demo-title">Watch a team build a game from one sentence</h1>
+        <p class="lede">This is the Orchez app replaying a real run from 19 December 2026, with Claude Code doing the work. Every card, note and message is what the agents wrote. Scrub the timeline, switch tabs and click an agent to read its job card.</p>
+      </div>
+    </section>
+
+    <div class="dm-wrap">
+      <div id="replay" tabindex="-1">
+        <div id="demo-root"></div>
+      </div>
+    </div>
+
+    <section class="section" aria-labelledby="about-title">
+      <div class="wrap split">
+        <div class="sec-head">
+          <h2 class="h2" id="about-title">About this recording</h2>
+          <p class="lede">The job was one sentence: “Make a tic-tac-toe game in a single HTML file. Two players take turns, it shows whose turn it is, detects wins and draws, and has a restart button.” Orchez asked Claude Code to plan a team for it, then ran that team.</p>
+          <p class="demo-small">The replay shortens the minutes the run sat in draft before Start was pressed, and the buttons that would change the run only explain that this is a recording.</p>
+        </div>
+        <dl class="facts">
+          <div><dt>AI</dt><dd>Claude Code (Sonnet) through the <code>claude</code> command line, on a Claude subscription</dd></div>
+          <div><dt>Team</dt><dd>4 agents and 6 tasks, planned by Orchez</dd></div>
+          <div><dt>Turns</dt><dd>11 agent turns of a 16-turn budget</dd></div>
+          <div><dt>Time</dt><dd>90 seconds from Start to Done</dd></div>
+          <div><dt>Cost</dt><dd>Claude Code reported $0.45 for the 11 turns at API prices. The planning call isn’t included.</dd></div>
+          <div><dt>Shell</dt><dd>Off, the default. Agents could read and write files but not run commands, so every review was done by reading the code.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="game-title">
+      <div class="wrap split">
+        <div class="sec-head">
+          <h2 class="h2" id="game-title">Play what the team made</h2>
+          <p class="lede">This is the <code>index.html</code> from the result folder, unchanged.</p>
+          <p class="demo-small">Nobody on the team could run it, so the Reviewer asked for one click-through in a real browser before sharing. That was done after the run: X wins, O wins, a draw, a win on the last square, Restart and blocked moves all work.</p>
+        </div>
+        <div class="dm-game" id="game">
+          <img class="game-still" src="/demo/game.webp" width="960" height="960" loading="lazy" decoding="async" alt="The finished game partway through a match: X and O marks on the grid, “Player O’s turn” above it and a Restart button below.">
+          <div class="game-bar">
+            <p>A still of the game. Load it to play, in a sandbox.</p>
+            <button class="button button-strong button-sm" type="button" id="game-load">Load the game</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="video-title">
+      <div class="wrap split">
+        <div class="sec-head">
+          <h2 class="h2" id="video-title">Prefer a video?</h2>
+          <p class="lede">A 2.5-minute walkthrough follows a second real run from the first sentence to the finished game.</p>
+          <p class="demo-small">It was filmed before the app’s current design, so some screens look different.</p>
+        </div>
+        <nav class="links" aria-label="Walkthrough video">
+          <a href="https://youtu.be/2zaGCZpKDCE"><b>Watch on YouTube</b><span>2 min 33 s, no sound</span><!--#icon arrow-up-right 16 --></a>
+          <a href="/demo/orchez-demo.mp4"><b>Download the MP4</b><span>6.5 MB</span><!--#icon arrow-up-right 16 --></a>
+        </nav>
+      </div>
+    </section>
+
+    <section class="close" id="install" aria-labelledby="close-title">
+      <div class="wrap">
+        <h2 class="h2" id="close-title">Run your own team</h2>
+        <p class="lede">Orchez is free and runs on your computer with the AI you already use. Claude Code on your subscription is the tested path.</p>
+        <!--#platforms hero os="macos" id="demo" -->
+      </div>
+    </section>
+  </main>
+
+<!--#include footer -->
+<!--#platforms json -->
+  <script type="module" src="/assets/os.mjs"></script>
+  <script>
+    document.getElementById('game-load').addEventListener('click', function () {
+      var box = document.getElementById('game');
+      var f = document.createElement('iframe');
+      f.src = '/demo/tic-tac-toe.html';
+      f.title = 'The tic-tac-toe game the team wrote';
+      f.setAttribute('sandbox', 'allow-scripts');
+      box.replaceChildren(f);
+      f.focus();
+    });
+  </script>
+</body>
+</html>
