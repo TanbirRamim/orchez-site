@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tic-Tac-Toe</title>
+<style>
+  body { font-family: system-ui, sans-serif; background: #f2f4f8; color: #222; display: flex; flex-direction: column; align-items: center; margin: 0; padding: 2rem 1rem; }
+  h1 { margin: 0 0 1rem; }
+  #message { font-size: 1.4rem; font-weight: 600; min-height: 2rem; margin-bottom: 1rem; text-align: center; }
+  /* Squares scale with the screen: at least 80px (comfortable tap size), up to 128px */
+  #board { --size: clamp(5rem, 26vw, 8rem); display: grid; grid-template-columns: repeat(3, var(--size)); grid-template-rows: repeat(3, var(--size)); gap: 0.5rem; }
+  .square { font-size: calc(var(--size) * 0.5); font-weight: 700; background: #fff; border: 2px solid #445; border-radius: 8px; cursor: pointer; color: #223; padding: 0; touch-action: manipulation; }
+  .square:hover:not(:disabled) { background: #e8eefc; }
+  .square:focus-visible { outline: 3px solid #1a73e8; outline-offset: 2px; }
+  .square:disabled { cursor: not-allowed; }
+  .square.x { color: #c62828; }
+  .square.o { color: #1565c0; }
+  .square.win { background: #ffe082; border-color: #e65100; }
+  #restart { margin-top: 1.5rem; font-size: 1.1rem; min-height: 48px; padding: 0.6rem 1.6rem; border: 2px solid #445; border-radius: 8px; background: #223; color: #fff; cursor: pointer; touch-action: manipulation; }
+  #restart:hover { background: #445; }
+  #restart:focus-visible { outline: 3px solid #1a73e8; outline-offset: 2px; }
+</style>
+</head>
+<body>
+  <h1>Tic-Tac-Toe</h1>
+  <div id="message" role="status" aria-live="polite">Player X's turn</div>
+  <div id="board" role="group" aria-label="Tic-tac-toe board">
+    <button type="button" class="square" data-index="0" aria-label="Row 1, column 1, empty"></button>
+    <button type="button" class="square" data-index="1" aria-label="Row 1, column 2, empty"></button>
+    <button type="button" class="square" data-index="2" aria-label="Row 1, column 3, empty"></button>
+    <button type="button" class="square" data-index="3" aria-label="Row 2, column 1, empty"></button>
+    <button type="button" class="square" data-index="4" aria-label="Row 2, column 2, empty"></button>
+    <button type="button" class="square" data-index="5" aria-label="Row 2, column 3, empty"></button>
+    <button type="button" class="square" data-index="6" aria-label="Row 3, column 1, empty"></button>
+    <button type="button" class="square" data-index="7" aria-label="Row 3, column 2, empty"></button>
+    <button type="button" class="square" data-index="8" aria-label="Row 3, column 3, empty"></button>
+  </div>
+  <button type="button" id="restart">Restart</button>
+
+<script>
+// ===== GAME LOGIC START =====
+// This section only keeps and returns game state.
+// It never touches the page.
+
+// The 8 winning lines (square numbers 0 to 8, left to right, top to bottom)
+var WIN_LINES = [
+  [0, 1, 2], [3, 4, 5], [6, 7, 8], // rows
+  [0, 3, 6], [1, 4, 7], [2, 5, 8], // columns
+  [0, 4, 8], [2, 4, 6]             // diagonals
+];
+
+var board;         // 9 squares: "" (empty), "X" or "O"
+var currentPlayer; // "X" or "O"
+var winner;        // "X", "O" or null
+var winLine;       // the winning line (3 numbers) or null
+var isDraw;        // true when board is full and nobody won
+var gameOver;      // true when the game has ended
+
+// Start (or restart) the game: empty board, X goes first.
+function resetGame() {
+  board = ["", "", "", "", "", "", "", "", ""];
+  currentPlayer = "X";
+  winner = null;
+  winLine = null;
+  isDraw = false;
+  gameOver = false;
+  return getState();
+}
+
+// Try to place the current player's mark on a square (0 to 8).
+// Returns true if the move was made, false if it was rejected.
+function makeMove(index) {
+  if (gameOver) return false;                              // game already ended
+  if (typeof index !== "number" || index % 1 !== 0) return false;
+  if (index < 0 || index > 8) return false;                // not a real square
+  if (board[index] !== "") return false;                   // square taken
+
+  board[index] = currentPlayer;
+
+  // Check for a win first, so a win on the 9th move is a win, not a draw.
+  for (var i = 0; i < WIN_LINES.length; i++) {
+    var a = WIN_LINES[i][0], b = WIN_LINES[i][1], c = WIN_LINES[i][2];
+    if (board[a] === currentPlayer && board[b] === currentPlayer && board[c] === currentPlayer) {
+      winner = currentPlayer;
+      winLine = WIN_LINES[i].slice();
+      gameOver = true;
+      return true;
+    }
+  }
+
+  // No winner: if no empty square is left, it is a draw.
+  if (board.indexOf("") === -1) {
+    isDraw = true;
+    gameOver = true;
+    return true;
+  }
+
+  // Otherwise the other player goes next.
+  currentPlayer = (currentPlayer === "X") ? "O" : "X";
+  return true;
+}
+
+// Return a copy of the current state (changing it does not change the game).
+function getState() {
+  return {
+    board: board.slice(),
+    currentPlayer: currentPlayer,
+    winner: winner,
+    winLine: winLine ? winLine.slice() : null,
+    isDraw: isDraw,
+    gameOver: gameOver
+  };
+}
+
+resetGame(); // set up the first game
+// ===== GAME LOGIC END =====
+
+// ===== INTERFACE (owned by interface-builder) =====
+// Rendering helpers only; wiring to the game logic is done in task T3.
+var squares = document.querySelectorAll('.square');
+var messageEl = document.getElementById('message');
+var restartBtn = document.getElementById('restart');
+
+function renderSquare(i, mark, isWin, locked) {
+  var sq = squares[i];
+  var row = Math.floor(i / 3) + 1, col = (i % 3) + 1;
+  sq.textContent = mark || '';
+  sq.className = 'square' + (mark ? ' ' + mark.toLowerCase() : '') + (isWin ? ' win' : '');
+  sq.disabled = !!(locked || mark);
+  sq.setAttribute('aria-label', 'Row ' + row + ', column ' + col + ', ' + (mark ? mark : 'empty'));
+}
+
+function setMessage(text) { messageEl.textContent = text; }
+
+function render() {
+  var s = getState();
+  for (var i = 0; i < 9; i++) {
+    var isWin = !!(s.winLine && s.winLine.indexOf(i) !== -1);
+    renderSquare(i, s.board[i], isWin, s.gameOver);
+  }
+  if (s.winner) setMessage('Player ' + s.winner + ' wins!');
+  else if (s.isDraw) setMessage("It's a draw!");
+  else setMessage('Player ' + s.currentPlayer + "'s turn");
+}
+
+for (var k = 0; k < squares.length; k++) {
+  squares[k].addEventListener('click', function (e) {
+    var idx = Number(e.currentTarget.getAttribute('data-index'));
+    if (makeMove(idx)) render();
+  });
+}
+
+restartBtn.addEventListener('click', function () {
+  resetGame();
+  render();
+});
+
+render();
+// ===== END INTERFACE =====
+</script>
+</body>
+</html>

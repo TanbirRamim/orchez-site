@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Orchez demo: a recorded real run</title>
+  <meta name="description" content="Replay a real Orchez run: four AI agents planned from one sentence build a tic-tac-toe game on a shared board, review each other and finish in 11 turns. Scrub the timeline, open the job cards, read every message.">
+  <link rel="canonical" href="https://orchez.tanbirramim.com/demo/">
+  <meta name="theme-color" content="#09090a">
+  <meta name="color-scheme" content="dark light">
+  <meta name="author" content="Tanbir Ramim">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Orchez">
+  <meta property="og:url" content="https://orchez.tanbirramim.com/demo/">
+  <meta property="og:title" content="Orchez demo: a recorded real run">
+  <meta property="og:description" content="Replay a real run: four AI agents, six tasks, one shared board. Scrub the timeline and open the job cards.">
+  <meta property="og:image" content="https://orchez.tanbirramim.com/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The Orchez app showing a task board with To do, Working, In review and Done columns.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('orchez-theme-v2');
+        if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+        if (t === 'light') document.querySelector('meta[name="theme-color"]').setAttribute('content', '#fbfbfa');
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preload" href="/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+  <script type="module" crossorigin src="/demo/assets/index-Bkjgaa4u.js"></script>
+  <link rel="stylesheet" crossorigin href="/demo/assets/index-i6zo1Y-g.css">
+</head>
+<body class="dm">
+  <a class="dm-skip" href="#replay">Skip to the replay</a>
+
+  <header class="dm-nav">
+    <div class="dm-wrap dm-nav-inner">
+      <a class="dm-brand" href="/" aria-label="Orchez home">
+        <svg width="24" height="24" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7.5" class="mark-bg"/><path d="M18.51 7.78A8.6 8.6 0 0 1 24.38 17.93M21.87 22.29A8.6 8.6 0 0 1 10.13 22.29M7.62 17.93A8.6 8.6 0 0 1 13.49 7.78" class="mark-line"/><circle cx="16" cy="16" r="2.6" class="mark-dot"/></svg>
+        <span>Orchez</span>
+      </a>
+      <span class="dm-crumb dm-hide-sm" aria-hidden="true">/ demo</span>
+      <span class="dm-spacer"></span>
+      <button class="dm-icon" type="button" id="theme-toggle" aria-label="Switch to light theme">
+        <svg class="i-moon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 10.2A5.8 5.8 0 0 1 5.8 2.5a5.8 5.8 0 1 0 7.7 7.7Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        <svg class="i-sun" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3.05 3.05l1.13 1.13M11.82 11.82l1.13 1.13M3.05 12.95l1.13-1.13M11.82 4.18l1.13-1.13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+      <a class="dm-btn dm-btn-ghost dm-hide-sm" href="https://github.com/TanbirRamim/orchez">GitHub</a>
+      <a class="dm-btn dm-btn-primary" href="#install">Install</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="dm-wrap">
+      <section class="dm-intro" aria-labelledby="demo-title">
+        <p class="dm-label">A recorded real run. Orchez runs on your computer; install to use it.</p>
+        <h1 id="demo-title">Watch a team build a game from one sentence</h1>
+        <p class="dm-lead">This is the Orchez app replaying a run from 19 December 2026, with Claude Code doing the work. Every card, note and message below is what the agents wrote. Scrub the timeline, switch tabs, and click an agent to read its job card.</p>
+      </section>
+
+      <div id="replay" tabindex="-1">
+        <div id="demo-root"></div>
+      </div>
+    </div>
+
+    <section class="dm-after" aria-labelledby="about-title">
+      <div class="dm-wrap dm-grid">
+        <div>
+          <h2 id="about-title">About this recording</h2>
+          <p>The job was one sentence: <q>Make a tic-tac-toe game in a single HTML file. Two players take turns, it shows whose turn it is, detects wins and draws, and has a restart button.</q> Orchez asked Claude Code to plan a team for it, then ran that team.</p>
+          <dl class="dm-facts">
+            <dt>AI</dt><dd>Claude Code (Sonnet) through the <span class="dm-code">claude</span> command line, on a Claude subscription</dd>
+            <dt>Team</dt><dd>4 agents and 6 tasks, planned by Orchez</dd>
+            <dt>Turns</dt><dd>11 agent turns of a 16-turn budget</dd>
+            <dt>Time</dt><dd>90 seconds from Start to Done</dd>
+            <dt>Cost</dt><dd>Claude Code reported $0.45 for the 11 turns at API prices (the planning call isn't included)</dd>
+            <dt>Shell</dt><dd>Off, the default. Agents could read and write files but not run commands, so every review was done by reading the code.</dd>
+          </dl>
+          <p style="margin-top:20px">What the replay leaves out: the minutes the run sat in draft before Start was pressed are shortened, and the buttons that would change the run only explain that this is a recording.</p>
+        </div>
+        <div>
+          <h2 id="game-title">Play what the team made</h2>
+          <p>This is the <span class="dm-code">index.html</span> from the result folder, unchanged. The Reviewer asked for one click-through in a real browser before sharing, because nobody on the team could run it. That was done after the run: X wins, O wins, a draw, a win on the last square, Restart, and blocked moves all work.</p>
+          <div class="dm-game" id="game">
+            <div class="dm-game-load">
+              <div>
+                <p>The game loads on request, in a sandbox.</p>
+                <button type="button" id="game-load">Load the game</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="dm-after" id="install" aria-labelledby="install-title" style="padding-top:0">
+      <div class="dm-wrap">
+        <h2 id="install-title">Run your own team</h2>
+        <p>Orchez is a free, MIT-licensed app that runs on your computer with the AI you already use: Claude Code or Codex on your plan, Ollama, or an API key (API keys, Codex and Antigravity are still experimental). It needs Node.js 22.13+, git and pnpm, and is tested on macOS and Linux.</p>
+        <pre class="dm-term" tabindex="0" aria-label="Install commands"><code>git clone https://github.com/TanbirRamim/orchez
+cd orchez &amp;&amp; pnpm install &amp;&amp; pnpm start</code></pre>
+        <p style="margin-top:16px">Then open <span class="dm-code">localhost:4317</span>. More in the <a href="https://github.com/TanbirRamim/orchez#quick-start">README</a>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="dm-foot">
+    <div class="dm-wrap">
+      Orchez is built by <a href="https://tanbirramim.com">Tanbir Ramim</a>. MIT License. <a href="/">Back to the home page</a>.
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var toggle = document.getElementById('theme-toggle');
+      var label = function () {
+        toggle.setAttribute('aria-label', root.getAttribute('data-theme') === 'light' ? 'Switch to dark theme' : 'Switch to light theme');
+      };
+      label();
+      toggle.addEventListener('click', function () {
+        var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        root.setAttribute('data-theme', next);
+        document.querySelector('meta[name="theme-color"]').setAttribute('content', next === 'light' ? '#fbfbfa' : '#09090a');
+        try { localStorage.setItem('orchez-theme-v2', next); } catch (e) {}
+        label();
+      });
+      document.getElementById('game-load').addEventListener('click', function () {
+        var box = document.getElementById('game');
+        var f = document.createElement('iframe');
+        f.src = '/demo/tic-tac-toe.html';
+        f.title = 'The tic-tac-toe game the team wrote';
+        f.setAttribute('sandbox', 'allow-scripts');
+        box.replaceChildren(f);
+        f.focus();
+      });
+    })();
+  </script>
+</body>
+</html>
