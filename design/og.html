@@ -1,0 +1,67 @@
+<!doctype html>
+<!-- Source for /og.png (1200x630). Re-render with a headless browser at exactly 1200x630, device scale 1. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Orchez social image</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; }
+  body {
+    background: #fbfbfa;
+    color: #1c1c1a;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    padding: 64px 72px;
+    position: relative;
+  }
+  .brand { display: flex; align-items: center; gap: 14px; font-size: 30px; font-weight: 600; letter-spacing: -0.01em; }
+  h1 { margin-top: 56px; font-size: 76px; line-height: 1.02; letter-spacing: -0.035em; font-weight: 650; }
+  p { margin-top: 26px; font-size: 27px; line-height: 1.4; color: #5c5c57; max-width: 600px; }
+  .foot { position: absolute; left: 72px; bottom: 60px; font: 500 21px/1 ui-monospace, 'SF Mono', Menlo, monospace; color: #6e6e68; }
+  .board {
+    position: absolute; right: -40px; top: 150px; width: 470px;
+    background: #f4f4f2; border: 1px solid #e6e6e2; border-radius: 16px; padding: 20px;
+    display: grid; gap: 12px;
+    box-shadow: 0 20px 48px -20px rgba(20, 20, 18, 0.18);
+  }
+  .col-head { display: flex; align-items: center; gap: 9px; font-size: 17px; font-weight: 600; color: #5c5c57; margin-top: 4px; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; background: #6e6e68; }
+  .blue { background: #2f5fdc; } .amber { background: #965700; } .green { background: #1f7a45; }
+  .task { background: #fff; border: 1px solid #e6e6e2; border-radius: 10px; padding: 14px 16px; display: grid; gap: 10px; }
+  .task.live { border-color: #9fb3ec; }
+  .t { font-size: 19px; font-weight: 500; }
+  .who { display: flex; align-items: center; gap: 8px; font-size: 16px; color: #5c5c57; }
+  .av { width: 22px; height: 22px; border-radius: 6px; display: grid; place-items: center; color: #fff; font-size: 12px; font-weight: 600; }
+  .a1 { background: #4f6bd8; } .a2 { background: #2f8a6a; } .a3 { background: #b4632d; }
+  .arrow { color: #8d8d87; }
+</style>
+</head>
+<body>
+  <div class="brand">
+    <svg width="40" height="40" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7.5" fill="#1c1c1a"/><path d="M18.51 7.78A8.6 8.6 0 0 1 24.38 17.93M21.87 22.29A8.6 8.6 0 0 1 10.13 22.29M7.62 17.93A8.6 8.6 0 0 1 13.49 7.78" fill="none" stroke="#fbfbfa" stroke-width="3" stroke-linecap="round"/><circle cx="16" cy="16" r="2.6" fill="#fbfbfa"/></svg>
+    Orchez
+  </div>
+  <h1>Describe the job.<br>Meet your team.</h1>
+  <p>AI orchestration for everyone. Free, open source, and it runs on your machine.</p>
+  <div class="foot">orchez.tanbirramim.com</div>
+
+  <div class="board">
+    <div class="col-head"><span class="dot blue"></span>Working</div>
+    <div class="task live">
+      <div class="t">Draft day 1: Alfama and Baixa</div>
+      <div class="who"><span class="av a2">P</span>Planner</div>
+    </div>
+    <div class="col-head"><span class="dot amber"></span>In review</div>
+    <div class="task">
+      <div class="t">Find a hostel under the budget</div>
+      <div class="who"><span class="av a1">R</span>Researcher <span class="arrow">&rarr;</span> <span class="av a3">B</span>Budget checker</div>
+    </div>
+    <div class="col-head"><span class="dot green"></span>Done</div>
+    <div class="task">
+      <div class="t">List free and cheap sights</div>
+      <div class="who"><span class="av a1">R</span>Researcher</div>
+    </div>
+  </div>
+</body>
+</html>
