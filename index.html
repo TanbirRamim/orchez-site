@@ -1,44 +1,48 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Orchez: describe the job, meet your team</title>
-  <meta name="description" content="Orchez turns one sentence into a small team of AI agents with plain-language job cards, then runs them on one shared board on your own machine. Free, open source, MIT.">
+  <meta name="description" content="Orchez turns one sentence into a small team of AI agents with job cards you can read and edit, then runs them on a shared board on your own computer, with the AI you already use. Free and open source.">
   <link rel="canonical" href="https://orchez.tanbirramim.com/">
-  <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#fbfbfa" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#09090a">
+  <meta name="color-scheme" content="dark light">
   <meta name="author" content="Tanbir Ramim">
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Orchez">
   <meta property="og:url" content="https://orchez.tanbirramim.com/">
   <meta property="og:title" content="Orchez: describe the job, meet your team">
-  <meta property="og:description" content="One sentence becomes a small AI team with job cards you can read and edit. They work on one board, on your machine, with the AI you already use. Free and open source.">
+  <meta property="og:description" content="One sentence becomes a small AI team with job cards you can read and edit. They work through a shared board on your machine, with the AI you already use. Free and open source.">
   <meta property="og:image" content="https://orchez.tanbirramim.com/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Orchez. Describe the job. Meet your team. A diagram of a shared task board with four columns.">
+  <meta property="og:image:alt" content="Orchez: describe the job, meet your team. The Orchez app showing a task board with To do, Working, In review and Done columns.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Orchez: describe the job, meet your team">
   <meta name="twitter:description" content="One sentence becomes a small AI team with job cards you can read and edit. Free, open source, runs on your machine.">
   <meta name="twitter:image" content="https://orchez.tanbirramim.com/og.png">
-  <meta name="twitter:image:alt" content="Orchez. Describe the job. Meet your team.">
+  <meta name="twitter:image:alt" content="Orchez: describe the job, meet your team.">
 
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
 
   <script>
-    // Set the theme before first paint so there is no flash. Falls back to the system setting.
     (function () {
+      var d = document.documentElement;
+      d.className += ' js';
       try {
         var t = localStorage.getItem('orchez-theme');
-        if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+        if (t === 'light' || t === 'dark') d.setAttribute('data-theme', t);
       } catch (e) {}
     })();
   </script>
+  <link rel="preload" href="/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/geist-mono-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" href="/assets/media/run-poster-1280.webp" imagesrcset="/assets/media/run-poster-1280.webp 1280w, /assets/media/run-poster.webp 2160w" imagesizes="(max-width: 1280px) calc(100vw - 40px), 1200px" fetchpriority="high">
   <link rel="stylesheet" href="/assets/site.css">
   <script src="/assets/site.js" defer></script>
 
@@ -47,9 +51,10 @@
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     "name": "Orchez",
-    "description": "AI orchestration for everyone. Describe the job, meet your team.",
+    "description": "Describe the job, meet your team. A local app that runs a small team of AI agents on a shared task board.",
     "applicationCategory": "DeveloperApplication",
     "operatingSystem": "macOS, Linux",
+    "softwareVersion": "0.1.0",
     "license": "https://opensource.org/licenses/MIT",
     "url": "https://orchez.tanbirramim.com/",
     "codeRepository": "https://github.com/TanbirRamim/orchez",
@@ -64,22 +69,22 @@
   <header class="nav">
     <div class="wrap nav-inner">
       <a class="brand" href="/" aria-label="Orchez home">
-        <svg class="mark" width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7.5" class="mark-bg"/><path d="M18.51 7.78A8.6 8.6 0 0 1 24.38 17.93M21.87 22.29A8.6 8.6 0 0 1 10.13 22.29M7.62 17.93A8.6 8.6 0 0 1 13.49 7.78" class="mark-line"/><circle cx="16" cy="16" r="2.6" class="mark-dot"/></svg>
+        <svg width="24" height="24" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7.5" class="mark-bg"/><path d="M18.51 7.78A8.6 8.6 0 0 1 24.38 17.93M21.87 22.29A8.6 8.6 0 0 1 10.13 22.29M7.62 17.93A8.6 8.6 0 0 1 13.49 7.78" class="mark-line"/><circle cx="16" cy="16" r="2.6" class="mark-dot"/></svg>
         <span>Orchez</span>
       </a>
       <nav class="nav-links" aria-label="Sections">
         <a href="#how">How it works</a>
-        <a href="#cards">Job cards</a>
-        <a href="#ai">Your AI</a>
+        <a href="#ai">Providers</a>
         <a href="#local">Privacy</a>
+        <a href="#open-source">Open source</a>
         <a href="#faq">FAQ</a>
       </nav>
       <div class="nav-actions">
-        <button class="icon-btn" type="button" id="theme-toggle" aria-label="Switch to dark theme">
-          <svg class="i-sun" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3.05 3.05l1.13 1.13M11.82 11.82l1.13 1.13M3.05 12.95l1.13-1.13M11.82 4.18l1.13-1.13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <button class="icon-btn" type="button" id="theme-toggle" aria-label="Switch to light theme">
           <svg class="i-moon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 10.2A5.8 5.8 0 0 1 5.8 2.5a5.8 5.8 0 1 0 7.7 7.7Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+          <svg class="i-sun" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3.05 3.05l1.13 1.13M11.82 11.82l1.13 1.13M3.05 12.95l1.13-1.13M11.82 4.18l1.13-1.13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
         </button>
-        <a class="btn btn-quiet" href="https://github.com/TanbirRamim/orchez" aria-label="Orchez on GitHub">
+        <a class="btn btn-ghost btn-sm" href="https://github.com/TanbirRamim/orchez" aria-label="Orchez on GitHub">
           <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
           <span>GitHub</span>
         </a>
@@ -88,206 +93,273 @@
   </header>
 
   <main id="main">
-    <!-- ============================================================ HERO -->
     <section class="hero" aria-labelledby="hero-title">
       <div class="wrap">
-        <p class="eyebrow"><span class="pill">Free and open source</span> AI orchestration, made easy</p>
-        <h1 id="hero-title">Describe the job.<br>Meet your team.</h1>
-        <p class="lead">Orchez turns one sentence into a small team of AI agents. Each one gets a job card you can read and change. Then they work through a shared board on your own computer, with whichever AI you already use.</p>
-
-        <div class="hero-actions">
-          <div class="cmd" role="group" aria-label="Install command">
-            <span class="cmd-prompt" aria-hidden="true">$</span>
-            <code id="install-cmd">git clone https://github.com/TanbirRamim/orchez &amp;&amp; cd orchez &amp;&amp; pnpm install &amp;&amp; pnpm start</code>
-            <button class="cmd-copy" type="button" data-copy="#install-cmd" aria-label="Copy install command">
-              <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M11 5V3.8A1.8 1.8 0 0 0 9.2 2H3.8A1.8 1.8 0 0 0 2 3.8v5.4A1.8 1.8 0 0 0 3.8 11H5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
-              <span class="cmd-copy-label">Copy</span>
-            </button>
+        <div class="hero-copy">
+          <a class="announce" href="https://github.com/TanbirRamim/orchez/releases/tag/v0.1.0">
+            <span class="announce-tag">v0.1</span>
+            <span>Free and open source, MIT licensed</span>
+            <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <h1 class="h1" id="hero-title">Describe the job.<br><span class="quiet">Meet your team.</span></h1>
+          <p class="lead">Orchez turns one sentence into a small team of AI agents, each with a job card you can read and edit. They share one board, review each other's work and fix what comes back. It all runs on your computer, with the AI you already use.</p>
+          <div class="hero-actions">
+            <div class="term" role="group" aria-label="Install and start Orchez">
+              <pre class="term-lines" id="install-cmd" tabindex="0"><code><span class="term-p" aria-hidden="true">$ </span>git clone<span class="term-br"> \
+ </span> https://github.com/TanbirRamim/orchez
+<span class="term-p" aria-hidden="true">$ </span>cd orchez &amp;&amp; pnpm install &amp;&amp; pnpm start</code></pre>
+              <button class="cmd-copy" type="button" data-copy-text="git clone https://github.com/TanbirRamim/orchez &amp;&amp; cd orchez &amp;&amp; pnpm install &amp;&amp; pnpm start" aria-label="Copy the install commands">
+                <svg class="i-copy" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M11 5V3.8A1.8 1.8 0 0 0 9.2 2H3.8A1.8 1.8 0 0 0 2 3.8v5.4A1.8 1.8 0 0 0 3.8 11H5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+                <svg class="i-check" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="m3 8.5 3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span>Copy</span>
+              </button>
+            </div>
+            <a class="btn btn-primary" href="https://github.com/TanbirRamim/orchez">View on GitHub</a>
           </div>
-          <a class="btn btn-primary" href="https://github.com/TanbirRamim/orchez">View on GitHub</a>
+          <p class="fine">Needs Node.js 22.13+, git and pnpm (no pnpm? run <code>corepack enable</code>). Then open <code>localhost:4317</code>. Tested on macOS.</p>
+          <p class="sr-only" aria-live="polite" id="copy-status"></p>
         </div>
-        <p class="fine">Needs Node 22.13+, git and pnpm (run <code>corepack enable</code> if you don't have pnpm). Free, MIT licensed.</p>
-        <p class="sr-only" aria-live="polite" id="copy-status"></p>
-      </div>
 
-      <div class="wrap">
-        <figure class="diagram hero-diagram shot" aria-labelledby="hero-shot-cap">
-          <img src="/assets/board.webp" width="2160" height="1200" alt="The Orchez app during a run: a shared board with To do, Working, In review and Done columns, and the team's activity feed on the right." fetchpriority="high">
-          <figcaption id="hero-shot-cap"><span class="tag">Screenshot</span> A paused run with the offline demo provider. Every task has one owner and, usually, a reviewer.</figcaption>
+        <figure class="stage">
+          <div class="window">
+            <div class="window-bar" aria-hidden="true">
+              <div class="window-dots"><i></i><i></i><i></i></div>
+              <div class="window-url">
+                <svg width="10" height="10" viewBox="0 0 12 12"><rect x="2.5" y="5.2" width="7" height="5" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M4.2 5.2V3.9a1.8 1.8 0 0 1 3.6 0v1.3" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+                localhost:4317
+              </div>
+            </div>
+            <div class="video-box">
+              <video id="run-video" muted loop playsinline preload="none" width="2160" height="1290" poster="/assets/media/run-poster-1280.webp">
+                <source src="/assets/media/run-1280.mp4" type="video/mp4" media="(max-width: 720px)">
+                <source src="/assets/media/run.mp4" type="video/mp4">
+              </video>
+              <script>
+                (function () {
+                  var v = document.getElementById('run-video');
+                  if (Math.min(window.innerWidth, 1200) * (window.devicePixelRatio || 1) > 1280) v.poster = '/assets/media/run-poster.webp';
+                })();
+              </script>
+            </div>
+          </div>
+          <figcaption class="stage-foot">
+            <span class="label">The Orchez app, start to finish: 4 agents, 4 tasks, every task reviewed<span class="sr-only">. The video shows four agents taking tasks from a shared board, a reviewer sending one back with notes, the fix, and every task ending up done.</span></span>
+            <button class="play-toggle" type="button" id="play-toggle" hidden>
+              <svg class="i-pause" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2.5 1.5v7M7.5 1.5v7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              <svg class="i-play" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2.5 1.4v7.2L8.6 5Z" fill="currentColor"/></svg>
+              <span class="t-pause">Pause</span><span class="t-play">Play</span>
+            </button>
+          </figcaption>
         </figure>
       </div>
     </section>
 
-    <!-- ============================================================ HOW IT WORKS -->
     <section class="section" id="how" aria-labelledby="how-title">
       <div class="wrap">
-        <header class="section-head">
-          <p class="kicker">How it works</p>
-          <h2 id="how-title">Three steps, and you can step in at any point.</h2>
+        <header class="section-head reveal">
+          <p class="label">How it works</p>
+          <h2 class="h2" id="how-title">From one sentence to reviewed work. <span class="quiet">You can step in at every stage.</span></h2>
         </header>
 
         <ol class="steps">
           <li class="step">
-            <div class="step-art" aria-hidden="true">
-              <div class="mini-input">
-                <span>Plan a 3-day trip to Lisbon on a student budget</span><span class="caret"></span>
-              </div>
-              <div class="mini-row"><span class="mini-chip">Team size: auto</span><span class="mini-btn">Suggest a team</span></div>
+            <div class="step-copy reveal">
+              <p class="label step-index">01 Describe</p>
+              <h3>Describe the job</h3>
+              <p>Write what you want done in a sentence or two, the way you'd brief a friend who's good at it. Pick which AI does the work and how big the team should be, or let Orchez decide.</p>
             </div>
-            <p class="step-n">1</p>
-            <h3>Describe the job</h3>
-            <p>Write what you want done in a sentence or two, like you would to a friend who's good at it. No prompt tricks needed.</p>
+            <figure class="figure reveal">
+              <div class="shot shot-pad"><img src="/assets/media/composer.webp" width="1380" height="940" alt="The New job screen in Orchez. The job reads: Make a tic-tac-toe game in a single HTML file. Claude Code (your subscription) is selected and team size is set to let it decide, next to a Propose a team button and four example jobs." loading="lazy" decoding="async"></div>
+              <figcaption class="label">New job: plain words in, a proposed team out</figcaption>
+            </figure>
           </li>
+
           <li class="step">
-            <div class="step-art" aria-hidden="true">
-              <div class="mini-team">
-                <div class="mini-agent"><span class="av av-1 sm">R</span><b>Researcher</b><i>Finds places and prices</i></div>
-                <div class="mini-agent"><span class="av av-2 sm">P</span><b>Planner</b><i>Builds the day-by-day route</i></div>
-                <div class="mini-agent"><span class="av av-3 sm">B</span><b>Budget checker</b><i>Reviews every cost</i></div>
-                <div class="mini-agent add">+ Add an agent</div>
-              </div>
+            <div class="step-copy reveal">
+              <p class="label step-index">02 Meet your team</p>
+              <h3>Every agent gets a job card</h3>
+              <p>Orchez proposes the smallest team that fits, usually three or four agents, and a first list of tasks. Each card says what the agent is for and what "done" means for its work.</p>
+              <p>Add, remove or rewrite anyone before you press start, or while they work. The next turn uses the new card.</p>
+              <ul class="step-facts">
+                <li><span><b>In one sentence</b> and <b>why the team needs it</b></span></li>
+                <li><span>What it <b>does</b>, its <b>rules</b> and who it <b>hands off to</b></span></li>
+                <li><span><b>Done when</b>: the list a reviewer checks against</span></li>
+              </ul>
             </div>
-            <p class="step-n">2</p>
-            <h3>Meet your team</h3>
-            <p>Orchez suggests the smallest team that fits, usually three or four agents, plus a first list of tasks. Add, remove or rewrite anyone before you press start.</p>
+            <figure class="figure reveal">
+              <div class="stack">
+                <div class="shot shot-pad"><img src="/assets/media/team.webp" width="1664" height="856" alt="The Team tab with four agents: Builder, Tester, Reviewer and Designer. Each card shows a one-sentence summary, why the agent is on the team, and its status." loading="lazy" decoding="async"></div>
+                <div class="stack-over"><img src="/assets/media/card.webp" width="1242" height="1560" alt="Builder's job card, revision 2, saved in .team/agents/builder.md, with editable fields for its summary, why it's needed, what it does, rules, hand-offs and done-when criteria." loading="lazy" decoding="async"></div>
+              </div>
+              <figcaption class="label">Cards are Markdown files in <code>.team/agents/</code>, versioned with git</figcaption>
+            </figure>
           </li>
+
           <li class="step">
-            <div class="step-art" aria-hidden="true">
-              <div class="mini-feed">
-                <div><span class="t">10:42</span><b>Researcher</b> finished T1</div>
-                <div><span class="t">10:42</span><b>Budget checker</b> is reviewing T1</div>
-                <div><span class="t">10:44</span><b>Budget checker</b> approved T1</div>
-                <div class="now"><span class="t">10:44</span><b>Planner</b> started T3</div>
-              </div>
+            <div class="step-copy reveal">
+              <p class="label step-index">03 Watch the board</p>
+              <h3>One board, one owner per task</h3>
+              <p>Agents pick up tasks from a shared board and message each other as they go. Each one works in its own git worktree, and finished work is merged into one result folder, so nobody overwrites anyone else.</p>
+              <p>Every step shows up in the activity feed. Pause, send the team a message or stop whenever you like.</p>
             </div>
-            <p class="step-n">3</p>
-            <h3>Watch the board</h3>
-            <p>Agents pick up tasks, send finished work to a reviewer and fix what comes back. Every step shows up in the activity feed. Pause, message the team or stop whenever you want.</p>
+            <figure class="figure reveal">
+              <div class="stack">
+                <div class="shot shot-pad"><img src="/assets/media/board.webp" width="1250" height="290" alt="The shared task board with four columns: Final check in To do, a task in Working on its second round, a task In review, and one Done." loading="lazy" decoding="async"></div>
+                <div class="stack-over feed"><img src="/assets/media/stepin.webp" width="530" height="196" alt="The activity feed: the Reviewer is reviewing T1, you tell everyone to keep it plain CSS with no frameworks, and the Reviewer approves T1." loading="lazy" decoding="async"></div>
+              </div>
+              <figcaption class="label">To do, Working, In review, Done, plus a message from you</figcaption>
+            </figure>
+          </li>
+
+          <li class="step">
+            <div class="step-copy reveal">
+              <p class="label step-index">04 Review loop</p>
+              <h3>Nothing counts until it's reviewed</h3>
+              <p>Finished work goes to a reviewer, who checks it against the card's "done when" list. Changes go back with notes, and the agent fixes them.</p>
+              <p>If a task bounces back too often (twice by default), it moves to <strong>Needs you</strong> with the reviewer's notes, so you decide what happens next.</p>
+            </div>
+            <figure class="figure reveal">
+              <div class="shot split">
+                <div><img src="/assets/media/review-card.webp" width="430" height="310" alt="Task T1, Build the board and turn logic, back in Working with a Round 2 badge." loading="lazy" decoding="async"></div>
+                <div><img src="/assets/media/review-feed.webp" width="716" height="300" alt="The activity feed: the Reviewer reviews T1, asks for changes because it needs one more pass, and the Builder starts fixing T1." loading="lazy" decoding="async"></div>
+              </div>
+              <figcaption class="label">Sent back with notes, fixed, reviewed again</figcaption>
+            </figure>
           </li>
         </ol>
       </div>
     </section>
 
-    <!-- ============================================================ JOB CARDS -->
-    <section class="section" id="cards" aria-labelledby="cards-title">
-      <div class="wrap">
-        <header class="section-head">
-          <p class="kicker">Job cards</p>
-          <h2 id="cards-title">Every agent comes with a job description you can actually read.</h2>
-          <p class="section-lead">Most agent tools hand you a wall of prompt text, or hide it completely. In Orchez, each agent has a short card that says what it's for, who it works with, and what "done" means. Behind the card is the full system prompt, and you can edit either one.</p>
-        </header>
-
-        <div class="cards-grid">
-          <figure class="diagram shot" aria-labelledby="card-shot-cap">
-            <img src="/assets/job-card.webp" width="2160" height="1200" alt="The Reviewer's job card open in the app, with fields for its one-sentence summary, why the team needs it, what it does, its rules, who it hands off to and when it is done." loading="lazy">
-            <figcaption id="card-shot-cap"><span class="tag">Screenshot</span> One card, two views. Plain edits one section at a time; Full prompt edits the whole text. Both change the same prompt.</figcaption>
-          </figure>
-
-          <dl class="card-parts">
-            <div><dt>In one sentence</dt><dd>What this agent does.</dd></div>
-            <div><dt>Why this agent</dt><dd>The reason it's on the team. If you can't see one, remove it.</dd></div>
-            <div><dt>Responsibilities</dt><dd>The work it owns, so two agents don't do the same thing.</dd></div>
-            <div><dt>Rules</dt><dd>What it must and must not do.</dd></div>
-            <div><dt>Hand-offs</dt><dd>What it passes on, and to whom.</dd></div>
-            <div><dt>Done when</dt><dd>The review criteria. A reviewer checks finished work against this list.</dd></div>
-          </dl>
-        </div>
-
-        <ul class="notes">
-          <li><b>Edit before or during a run.</b> Each change bumps the card's revision, and the next turn uses the new version.</li>
-          <li><b>Plain Markdown files.</b> Cards are saved in the run's <code>.team/agents/</code> folder and versioned with git, in a format close to Claude Code's subagent files.</li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- ============================================================ BRING YOUR OWN AI -->
     <section class="section" id="ai" aria-labelledby="ai-title">
       <div class="wrap">
-        <header class="section-head">
-          <p class="kicker">Bring your own AI</p>
-          <h2 id="ai-title">Use the AI you already have.</h2>
-          <p class="section-lead">Orchez doesn't sell AI and doesn't sit between you and your provider. Pick one when you start a job.</p>
+        <header class="section-head reveal">
+          <p class="label">Bring your own AI</p>
+          <h2 class="h2" id="ai-title">Use the AI you already have. <span class="quiet">Orchez doesn't sell AI or sit between you and your provider.</span></h2>
         </header>
 
-        <div class="providers">
-          <div class="prov-group">
+        <div class="providers reveal">
+          <div class="prov">
             <h3>Your subscription</h3>
-            <p class="prov-desc">Through the official command-line tool, installed and signed in on your machine.</p>
-            <ul class="prov-list">
-              <li><span class="prov-name">Claude Code</span><span class="prov-meta mono">claude</span></li>
-              <li><span class="prov-name">Codex <span class="muted">(ChatGPT plan)</span></span><span class="prov-meta mono">codex</span></li>
-              <li><span class="prov-name">Antigravity <span class="muted">(Google AI plan)</span></span><span class="prov-meta mono">agy</span></li>
+            <p>Through the official CLI, installed and signed in on your machine.</p>
+            <ul>
+              <li><span class="prov-name">Claude Code</span><span class="prov-meta">claude</span><span class="badge badge-ok">Works</span></li>
+              <li><span class="prov-name">Codex</span><span class="prov-meta">codex · ChatGPT plan</span><span class="badge badge-exp">Experimental</span></li>
+              <li><span class="prov-name">Antigravity</span><span class="prov-meta">agy · Google AI plan</span><span class="badge badge-exp">Experimental</span></li>
             </ul>
           </div>
-          <div class="prov-group">
+          <div class="prov">
             <h3>An API key</h3>
-            <p class="prov-desc">Paid per use, straight to the provider.</p>
-            <ul class="prov-list">
-              <li><span class="prov-name">Anthropic</span><span class="prov-meta mono">ANTHROPIC_API_KEY</span></li>
-              <li><span class="prov-name">OpenAI</span><span class="prov-meta mono">OPENAI_API_KEY</span></li>
-              <li><span class="prov-name">Google AI Studio</span><span class="prov-meta mono">GEMINI_API_KEY</span></li>
-              <li><span class="prov-name">OpenRouter</span><span class="prov-meta mono">OPENROUTER_API_KEY</span></li>
+            <p>Paid per use, straight to the provider. Keys stay in your environment.</p>
+            <ul>
+              <li><span class="prov-name">Anthropic</span><span class="prov-meta">ANTHROPIC_API_KEY</span><span class="badge badge-exp">Experimental</span></li>
+              <li><span class="prov-name">OpenAI</span><span class="prov-meta">OPENAI_API_KEY</span><span class="badge badge-exp">Experimental</span></li>
+              <li><span class="prov-name">Google Gemini</span><span class="prov-meta">GEMINI_API_KEY</span><span class="badge badge-exp">Experimental</span></li>
+              <li><span class="prov-name">OpenRouter</span><span class="prov-meta">OPENROUTER_API_KEY</span><span class="badge badge-exp">Experimental</span></li>
+              <li><span class="prov-name">Nebius Token Factory</span><span class="prov-meta">NEBIUS_API_KEY</span><span class="badge badge-exp">Experimental</span></li>
+              <li><span class="prov-name">OpenAI-compatible server</span><span class="prov-meta">your base URL</span><span class="badge badge-exp">Experimental</span></li>
             </ul>
-            <p class="prov-soon"><span class="tag">Experimental</span> Built on each provider's official SDK. Not yet tried on a paid run.</p>
           </div>
-          <div class="prov-group">
+          <div class="prov">
             <h3>On your computer</h3>
-            <p class="prov-desc">Free local models. No account, nothing leaves your machine.</p>
-            <ul class="prov-list">
-              <li><span class="prov-name">Ollama</span><span class="prov-meta mono">127.0.0.1:11434</span></li>
+            <p>Free local models. No account, and nothing leaves your machine.</p>
+            <ul>
+              <li><span class="prov-name">Ollama</span><span class="prov-meta">127.0.0.1:11434</span><span class="badge badge-exp">Experimental</span></li>
             </ul>
-            <p class="prov-note">Small local models follow instructions less reliably, so expect a few more review rounds.</p>
           </div>
         </div>
 
-        <aside class="callout" aria-label="How subscriptions are used">
+        <div class="legend reveal">
+          <p><span class="badge badge-ok">Works</span><span>Tested end to end on real jobs.</span></p>
+          <p><span class="badge badge-exp">Experimental</span><span>Built from the vendor's docs and tested against a stand-in, not yet on a real run.</span></p>
+        </div>
+
+        <aside class="note reveal" aria-label="How subscriptions are used">
           <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><rect x="3.5" y="8" width="11" height="7.5" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M6 8V5.8a3 3 0 0 1 6 0V8" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
-          <p><b>How subscriptions work here.</b> Orchez starts the official CLI you installed and signed in to yourself, the same way you'd run it in a terminal. It never asks for your password, never reads, copies or forwards your tokens, and never routes anyone else's work through your plan. Usage counts against your plan's normal limits.</p>
+          <p><strong>How subscriptions are used.</strong> Orchez starts the official CLI you signed in to yourself, the same way you'd run it in a terminal. It never reads, copies or reuses your login, and it never calls a vendor's API with your subscription. Usage counts against your plan's normal limits.</p>
         </aside>
       </div>
     </section>
 
-    <!-- ============================================================ LOCAL AND PRIVATE -->
     <section class="section" id="local" aria-labelledby="local-title">
       <div class="wrap">
-        <header class="section-head">
-          <p class="kicker">Local and private</p>
-          <h2 id="local-title">It runs on your machine. There's nothing to sign up for.</h2>
+        <header class="section-head reveal">
+          <p class="label">Local and private</p>
+          <h2 class="h2" id="local-title">It runs on your machine. <span class="quiet">No account, no cloud, no tracking.</span></h2>
         </header>
 
-        <div class="facts">
+        <div class="facts reveal">
           <div class="fact">
-            <h3>Headless, with a web page on top</h3>
-            <p>A small server on <code>127.0.0.1</code> does the work, and you watch it in your browser. Prefer the terminal? The <code>orchez</code> command does everything the page does.</p>
+            <h3>A local server with a web page on top</h3>
+            <p>A small daemon does the work and you follow along in your browser. Prefer a terminal? The <code>orchez</code> command does everything the page does, and both show the same runs live.</p>
+            <p class="label">127.0.0.1:4317</p>
           </div>
           <div class="fact">
-            <h3>Your files stay in one place</h3>
-            <p>Each run is a git repository under <code>~/.orchez</code>. Every agent works in its own copy, and finished turns are merged into one result folder, so agents can't overwrite each other's work.</p>
+            <h3>Your files, in git</h3>
+            <p>Each run is a git repository. Every agent works on its own branch, and the merged result lands in one folder you can open. The history shows every commit and every merge.</p>
+            <p class="label">~/.orchez/runs/&lt;run&gt;/main</p>
           </div>
           <div class="fact">
-            <h3>No account, no tracking</h3>
-            <p>There is no Orchez login and no analytics. The only network calls go to the AI provider you picked. This website doesn't track you either.</p>
+            <h3>No login, no analytics</h3>
+            <p>There's no Orchez account and no telemetry. The only network calls go to the AI provider you picked. This website doesn't track you either.</p>
+            <p class="label">API keys are never stored</p>
           </div>
           <div class="fact">
             <h3>Limits you set</h3>
-            <p>A run stops itself after a turn budget, 24 turns by default. Agents can't run shell commands unless you turn that on.</p>
+            <p>A run stops itself when its turn budget runs out, and you can give it more. Agents can't run shell commands unless you start Orchez with shell access and turn it on for that run.</p>
+            <p class="label">24 turns by default · shell off</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ============================================================ FAQ -->
-    <section class="section" id="faq" aria-labelledby="faq-title">
-      <div class="wrap faq-wrap">
-        <header class="section-head">
-          <p class="kicker">FAQ</p>
-          <h2 id="faq-title">Straight answers.</h2>
+    <section class="section" id="open-source" aria-labelledby="oss-title">
+      <div class="wrap two-col">
+        <header class="section-head reveal">
+          <p class="label">Open source</p>
+          <h2 class="h2" id="oss-title">Built in the open. <span class="quiet">Early, and honest about it.</span></h2>
+          <p class="lead">Orchez is one TypeScript repo: engine, CLI, daemon and web app, MIT licensed. Good first issues say which files to touch and how to check your change.</p>
+          <div class="oss-actions">
+            <a class="btn btn-primary" href="https://github.com/TanbirRamim/orchez">Star or fork on GitHub</a>
+            <a class="btn btn-ghost" href="https://github.com/TanbirRamim/orchez/blob/main/CONTRIBUTING.md">Contributing guide</a>
+          </div>
         </header>
 
-        <div class="faq">
-          <details open>
+        <nav class="links reveal" aria-label="Project links">
+          <a href="https://github.com/TanbirRamim/orchez/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22+no%3Aassignee">
+            <b>Good first issues</b><span>Small, scoped and ready to claim.</span>
+            <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M4 10 10 4M5 4h5v5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a href="https://github.com/TanbirRamim/orchez/blob/main/ROADMAP.md">
+            <b>Roadmap</b><span>Coming up: a cost meter, budget caps, team templates and a desktop app.</span>
+            <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M4 10 10 4M5 4h5v5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a href="https://github.com/TanbirRamim/orchez/blob/main/KNOWN-ISSUES.md">
+            <b>Known issues</b><span>What doesn't work yet, written down.</span>
+            <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M4 10 10 4M5 4h5v5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a href="https://github.com/TanbirRamim/orchez/discussions">
+            <b>Discussions</b><span>Questions, ideas and templates you'd like to see.</span>
+            <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M4 10 10 4M5 4h5v5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a href="https://github.com/TanbirRamim/orchez/blob/main/DECISIONS.md">
+            <b>Design decisions</b><span>Why things are built the way they are.</span>
+            <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M4 10 10 4M5 4h5v5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </nav>
+      </div>
+    </section>
+
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <div class="wrap two-col">
+        <header class="section-head reveal">
+          <p class="label">FAQ</p>
+          <h2 class="h2" id="faq-title">Straight answers.</h2>
+        </header>
+
+        <div class="faq reveal">
+          <details>
             <summary>Will Orchez get my project done?</summary>
-            <p>It might, but it doesn't promise that. Orchez organizes the work: who does what, who checks it, and where things got stuck. How good the result is still depends on the AI you use and how clear the job is.</p>
+            <p>It might, but it doesn't promise that. Orchez organizes the work: who does what, who checks it and where things got stuck. How good the result is still depends on the AI you use and how clear the job is.</p>
           </details>
           <details>
             <summary>Is this a hosted service?</summary>
@@ -295,11 +367,11 @@
           </details>
           <details>
             <summary>What does it cost?</summary>
-            <p>Orchez is free and MIT licensed. You pay your AI provider the way you already do, or nothing at all if you run local models with Ollama.</p>
+            <p>Orchez is free and MIT licensed. You pay your AI provider the way you already do, or nothing at all with local models through Ollama.</p>
           </details>
           <details>
             <summary>Do I need to be a developer?</summary>
-            <p>Not really, though setup is still a little technical today: you need Node.js, git and pnpm installed, then one command to start it. After that you describe the job, edit cards and follow the board in your browser.</p>
+            <p>Not really, though setup is still a little technical: you need Node.js, git and pnpm, then one command to start it. After that, you describe the job, edit cards and follow the board in your browser.</p>
           </details>
           <details>
             <summary>Is it OK to use my Claude or ChatGPT subscription this way?</summary>
@@ -307,9 +379,33 @@
           </details>
           <details>
             <summary>What happens when an agent gets stuck?</summary>
-            <p>If a task goes back and forth between review and fixes too many times, it moves to a "Needs you" column with the reviewer's notes. You can edit the agent's card, send it a message, or put the task back in the queue.</p>
+            <p>If a task goes back and forth between review and fixes too many times, it moves to "Needs you" with the reviewer's notes. You can edit the agent's card, send it a message or put the task back in the queue.</p>
+          </details>
+          <details>
+            <summary>Does it work on Windows?</summary>
+            <p>We don't know yet. It's tested on macOS, and the test suite also runs on Linux in CI. Finding out what breaks on Windows is <a href="https://github.com/TanbirRamim/orchez/issues/7">an open issue</a>, if you'd like to help.</p>
           </details>
         </div>
+      </div>
+    </section>
+
+    <section class="wrap" aria-labelledby="cta-title">
+      <div class="cta reveal">
+        <h2 class="h2" id="cta-title">Give your first team a job.</h2>
+        <p class="lead">Clone it, start it, and describe something you'd like done.</p>
+        <div class="hero-actions">
+          <div class="term" role="group" aria-label="Install and start Orchez">
+              <pre class="term-lines" id="install-cmd-2" tabindex="0"><code><span class="term-p" aria-hidden="true">$ </span>git clone<span class="term-br"> \
+ </span> https://github.com/TanbirRamim/orchez
+<span class="term-p" aria-hidden="true">$ </span>cd orchez &amp;&amp; pnpm install &amp;&amp; pnpm start</code></pre>
+              <button class="cmd-copy" type="button" data-copy-text="git clone https://github.com/TanbirRamim/orchez &amp;&amp; cd orchez &amp;&amp; pnpm install &amp;&amp; pnpm start" aria-label="Copy the install commands">
+                <svg class="i-copy" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M11 5V3.8A1.8 1.8 0 0 0 9.2 2H3.8A1.8 1.8 0 0 0 2 3.8v5.4A1.8 1.8 0 0 0 3.8 11H5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+                <svg class="i-check" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="m3 8.5 3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span>Copy</span>
+              </button>
+            </div>
+        </div>
+        <p class="fine">Or read the <a href="https://github.com/TanbirRamim/orchez#quick-start">quick start</a> first.</p>
       </div>
     </section>
   </main>
@@ -317,13 +413,15 @@
   <footer class="footer">
     <div class="wrap footer-inner">
       <div class="footer-brand">
-        <svg class="mark" width="18" height="18" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7.5" class="mark-bg"/><path d="M18.51 7.78A8.6 8.6 0 0 1 24.38 17.93M21.87 22.29A8.6 8.6 0 0 1 10.13 22.29M7.62 17.93A8.6 8.6 0 0 1 13.49 7.78" class="mark-line"/><circle cx="16" cy="16" r="2.6" class="mark-dot"/></svg>
-        <p>Built by <a href="https://tanbirramim.com">Tanbir Ramim</a></p>
+        <svg width="20" height="20" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7.5" class="mark-bg"/><path d="M18.51 7.78A8.6 8.6 0 0 1 24.38 17.93M21.87 22.29A8.6 8.6 0 0 1 10.13 22.29M7.62 17.93A8.6 8.6 0 0 1 13.49 7.78" class="mark-line"/><circle cx="16" cy="16" r="2.6" class="mark-dot"/></svg>
+        <p>Orchez is built by <a href="https://tanbirramim.com">Tanbir Ramim</a>. MIT License.</p>
       </div>
       <ul class="footer-links">
         <li><a href="https://github.com/TanbirRamim/orchez">GitHub</a></li>
-        <li><a href="https://github.com/TanbirRamim/orchez/issues">Report an issue</a></li>
-        <li><a href="https://github.com/TanbirRamim/orchez/blob/main/LICENSE">MIT License</a></li>
+        <li><a href="https://github.com/TanbirRamim/orchez/releases">Releases</a></li>
+        <li><a href="https://github.com/TanbirRamim/orchez/blob/main/CHANGELOG.md">Changelog</a></li>
+        <li><a href="https://github.com/TanbirRamim/orchez/blob/main/SECURITY.md">Security</a></li>
+        <li><a href="https://github.com/TanbirRamim/orchez/issues/new/choose">Report an issue</a></li>
       </ul>
     </div>
   </footer>

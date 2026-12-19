@@ -1,22 +1,89 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Page not found · Orchez</title>
+  <meta name="theme-color" content="#09090a">
+  <meta name="color-scheme" content="dark light">
+  <meta name="author" content="Tanbir Ramim">
   <meta name="robots" content="noindex">
-  <meta name="color-scheme" content="light dark">
+
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <script>try{var t=localStorage.getItem('orchez-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+
+  <script>
+    (function () {
+      var d = document.documentElement;
+      d.className += ' js';
+      try {
+        var t = localStorage.getItem('orchez-theme');
+        if (t === 'light' || t === 'dark') d.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preload" href="/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/geist-mono-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/site.css">
+  <script src="/assets/site.js" defer></script>
 </head>
 <body>
-  <main class="wrap notfound">
-    <p class="kicker">404</p>
-    <h1>This page isn't here.</h1>
-    <p class="lead">The link may be old, or the page moved.</p>
-    <p class="hero-actions"><a class="btn btn-primary" href="/">Back to Orchez</a></p>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="/" aria-label="Orchez home">
+        <svg width="24" height="24" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7.5" class="mark-bg"/><path d="M18.51 7.78A8.6 8.6 0 0 1 24.38 17.93M21.87 22.29A8.6 8.6 0 0 1 10.13 22.29M7.62 17.93A8.6 8.6 0 0 1 13.49 7.78" class="mark-line"/><circle cx="16" cy="16" r="2.6" class="mark-dot"/></svg>
+        <span>Orchez</span>
+      </a>
+      <nav class="nav-links" aria-label="Sections">
+        <a href="/#how">How it works</a>
+        <a href="/#ai">Providers</a>
+        <a href="/#local">Privacy</a>
+        <a href="/#open-source">Open source</a>
+        <a href="/#faq">FAQ</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn" type="button" id="theme-toggle" aria-label="Switch to light theme">
+          <svg class="i-moon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 10.2A5.8 5.8 0 0 1 5.8 2.5a5.8 5.8 0 1 0 7.7 7.7Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+          <svg class="i-sun" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3.05 3.05l1.13 1.13M11.82 11.82l1.13 1.13M3.05 12.95l1.13-1.13M11.82 4.18l1.13-1.13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </button>
+        <a class="btn btn-ghost btn-sm" href="https://github.com/TanbirRamim/orchez" aria-label="Orchez on GitHub">
+          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+          <span>GitHub</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="wrap nf" aria-labelledby="nf-title">
+      <p class="label">404</p>
+      <h1 class="h1" id="nf-title">This page isn't here.<br><span class="quiet">The team is.</span></h1>
+      <p class="lead">The link may be old, or the address has a typo. Everything about Orchez is on the home page and on GitHub.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="/">Go to the home page</a>
+        <a class="btn btn-ghost" href="https://github.com/TanbirRamim/orchez">Orchez on GitHub</a>
+      </div>
+    </section>
   </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <svg width="20" height="20" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7.5" class="mark-bg"/><path d="M18.51 7.78A8.6 8.6 0 0 1 24.38 17.93M21.87 22.29A8.6 8.6 0 0 1 10.13 22.29M7.62 17.93A8.6 8.6 0 0 1 13.49 7.78" class="mark-line"/><circle cx="16" cy="16" r="2.6" class="mark-dot"/></svg>
+        <p>Orchez is built by <a href="https://tanbirramim.com">Tanbir Ramim</a>. MIT License.</p>
+      </div>
+      <ul class="footer-links">
+        <li><a href="https://github.com/TanbirRamim/orchez">GitHub</a></li>
+        <li><a href="https://github.com/TanbirRamim/orchez/releases">Releases</a></li>
+        <li><a href="https://github.com/TanbirRamim/orchez/blob/main/CHANGELOG.md">Changelog</a></li>
+        <li><a href="https://github.com/TanbirRamim/orchez/blob/main/SECURITY.md">Security</a></li>
+        <li><a href="https://github.com/TanbirRamim/orchez/issues/new/choose">Report an issue</a></li>
+      </ul>
+    </div>
+  </footer>
 </body>
 </html>
