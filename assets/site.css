@@ -591,6 +591,22 @@ kbd {
   height: 100%;
   object-fit: cover;
 }
+/* The recorded activity feed scrolls under its header, so its first message is often cut
+   in half. Fade that edge the way the app's own list would. Measured on the 2160x1350
+   recording: the feed starts at x 1622, y 138. */
+.video-box::after {
+  content: '';
+  position: absolute;
+  left: 75.1%;
+  right: 0;
+  top: 10.2%;
+  height: 5%;
+  background: linear-gradient(#fff, rgb(255 255 255 / 0));
+  pointer-events: none;
+}
+:root[data-theme='dark'] .video-box::after {
+  background: linear-gradient(#0d0d0d, rgb(13 13 13 / 0));
+}
 .stage-foot {
   display: flex;
   align-items: flex-start;
@@ -880,7 +896,7 @@ html:not(.js) .tour-mobile {
 /* ---------- providers ---------- */
 .prov-grid {
   display: grid;
-  grid-template-columns: 1fr 1.35fr 1fr;
+  grid-template-columns: 1fr 1fr;
   border: 1px solid var(--line-2);
   border-radius: var(--r-lg);
   background: var(--surface);
@@ -889,8 +905,16 @@ html:not(.js) .tour-mobile {
 .prov {
   padding: 28px;
 }
-.prov + .prov {
+/* Subscription and local stack on the left, the longer API key list fills the right */
+.prov:nth-child(2) {
+  grid-column: 2;
+  grid-row: 1 / span 2;
   border-left: 1px solid var(--line);
+}
+.prov:nth-child(3) {
+  grid-column: 1;
+  grid-row: 2;
+  border-top: 1px solid var(--line);
 }
 .prov h3 {
   font-size: var(--sfs-h3);
@@ -902,7 +926,6 @@ html:not(.js) .tour-mobile {
   color: var(--text-2);
   font-size: 0.9375rem;
   line-height: 1.55;
-  min-height: 3.1em;
 }
 .prov ul {
   margin-top: 20px;
@@ -940,6 +963,10 @@ html:not(.js) .tour-mobile {
 @media (max-width: 960px) {
   .prov-grid {
     grid-template-columns: 1fr;
+  }
+  .prov:nth-child(n) {
+    grid-column: auto;
+    grid-row: auto;
   }
   .prov + .prov {
     border-left: 0;
@@ -1439,6 +1466,40 @@ html:not(.js) .tab-panel + .tab-panel {
 }
 .ip-block > p + p {
   margin-top: 16px;
+}
+/* A desktop app that isn't out yet: same height as the terminal card, footers on one line */
+.ip-coming {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+}
+.ip-coming .ip-foot {
+  margin-top: auto;
+}
+.ip-sub {
+  margin-top: 24px;
+  color: var(--text-3);
+  font-size: var(--sfs-small);
+  font-weight: 500;
+}
+.ip-planned {
+  margin: 8px 0 24px;
+  border-top: 1px solid var(--line);
+}
+.ip-planned li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  border-bottom: 1px solid var(--line);
+  color: var(--text-2);
+  font-size: 0.9375rem;
+}
+.ip-file {
+  margin-left: auto;
+  color: var(--text-3);
+  font-family: var(--mono);
+  font-size: 0.75rem;
 }
 .ip-dls {
   display: flex;

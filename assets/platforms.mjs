@@ -204,7 +204,7 @@ export function installPanel(data, p) {
   const terminal = `<div class="ip-block">
 <header class="ip-head"><h3 id="t-${p.id}">${icon('square-terminal', 18)}Terminal</h3>${statusTag(t.status)}</header>
 ${termCaveat}
-${steps([s.node, s.git, `${s.shell}${copyBox(data.kinds.terminal.command, 'command-' + p.id)}`, 'Open <a href="http://localhost:4317">localhost:4317</a> in your browser. Pick “Mock (offline demo, no AI)” to try a whole run for free, or an AI you’re signed in to.'])}
+${steps([s.node, s.git, `${s.shell}${copyBox(data.kinds.terminal.command, 'command-' + p.id)}`, 'Open <a href="http://localhost:4317">localhost:4317</a> in your browser. Pick “Demo (no AI)” to try a whole run for free, or an AI you’re signed in to.'])}
 <p class="ip-foot">Stop it with Ctrl-C. Your runs stay in <code>~/.orchez</code>. To type <code>orchez</code> without npx, run <code>npm install -g orchez</code>.</p>
 </div>`;
   let desktop;
@@ -219,7 +219,9 @@ ${steps(DESKTOP_STEPS[p.id])}
     desktop = `<div class="ip-block ip-coming">
 <header class="ip-head"><h3 id="d-${p.id}">${icon('app-window', 18)}Desktop app</h3>${statusTag(d.status)}</header>
 <p>${esc(d.note)} Until then, the terminal version does everything the app will.</p>
-<p><a class="cell-link" href="${data.releasesUrl}">${icon('bell', 14)}<span>Watch releases on GitHub</span></a></p>
+<h4 class="ip-sub">Planned downloads</h4>
+<ul class="ip-planned">${(d.downloads || []).map((x) => `<li>${glyph('coming')}<span>${esc(x.label)}</span><span class="ip-file">${esc(x.file)}</span></li>`).join('')}</ul>
+<p class="ip-foot"><a class="cell-link" href="${data.releasesUrl}">${icon('bell', 14)}<span>Watch releases on GitHub</span></a></p>
 </div>`;
   }
   return `${terminal}\n${desktop}`;
