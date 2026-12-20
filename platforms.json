@@ -1,6 +1,6 @@
 {
   "$comment": "What works where. Edit this file, run `node scripts/build.mjs`, commit the result. Statuses: available, beta, untested, coming. See README.md.",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "releasesUrl": "https://github.com/TanbirRamim/orchez/releases",
   "sourceUrl": "https://github.com/TanbirRamim/orchez#readme",
   "kinds": {
