@@ -127,7 +127,7 @@
           <div class="tour-list" role="tablist" aria-label="How Orchez works" aria-orientation="vertical">
             <button class="tour-item" type="button" role="tab" id="tt-describe" aria-controls="tp-describe" aria-selected="true">
               <span class="t-title"><!--#icon pencil-line 18 -->Describe the job</span>
-              <span class="t-text">Write what you want done, the way you’d brief a friend who’s good at it. Pick the AI and the team size, or let Orchez decide.</span>
+              <span class="t-text">Write what you want done, the way you’d brief a friend who’s good at it. Pick the AI and the team size, or let Orchez decide. Each run starts from an empty folder, so it builds something new.</span>
             </button>
             <button class="tour-item" type="button" role="tab" id="tt-team" aria-controls="tp-team" aria-selected="false" tabindex="-1">
               <span class="t-title"><!--#icon users 18 -->Meet your team</span>
@@ -173,7 +173,7 @@
         <div class="tour-mobile">
           <figure>
             <h3><!--#icon pencil-line 18 -->Describe the job</h3>
-            <p>Write what you want done, the way you’d brief a friend who’s good at it. Pick the AI and the team size, or let Orchez decide.</p>
+            <p>Write what you want done, the way you’d brief a friend who’s good at it. Pick the AI and the team size, or let Orchez decide. Each run starts from an empty folder, so it builds something new.</p>
             <div class="phone-shot">
               <img class="t-dark" src="/assets/media/phone-new-dark.webp" width="780" height="1280" loading="lazy" decoding="async" alt="The New job screen with a unit converter job typed in and Claude Code picked as the AI.">
               <img class="t-light" src="/assets/media/phone-new-light.webp" width="780" height="1280" loading="lazy" decoding="async" alt="The New job screen with a unit converter job typed in and Claude Code picked as the AI.">
@@ -276,11 +276,11 @@
         <dl class="facts">
           <div>
             <dt>A local server, a web page on top</dt>
-            <dd>A small server does the work and you follow along in your browser. The <code>orchez</code> command does everything the page does, and both show the same runs live.<span class="fact-tag">localhost:4317</span></dd>
+            <dd>A small server does the work and you follow along in your browser. The <code>orchez</code> command does almost everything the page does, and both show the same runs live. Answering a team’s question still needs the page.<span class="fact-tag">localhost:4317</span></dd>
           </div>
           <div>
             <dt>Your files, in git</dt>
-            <dd>Each run is a git repository. Every agent works on its own branch, and the merged result lands in one folder. The history shows every commit and every merge.<span class="fact-tag">~/.orchez/runs/&lt;run&gt;/main</span></dd>
+            <dd>Each run is a new git repository that starts empty. Every agent works on its own branch, and the merged result lands in one folder. The history shows every commit and every merge.<span class="fact-tag">~/.orchez/runs/&lt;run&gt;/main</span></dd>
           </div>
           <div>
             <dt>No login, no analytics</dt>
@@ -323,7 +323,13 @@
         <div class="faq">
           <details>
             <summary>Will Orchez get my project done?<!--#icon chevron-down 16 --></summary>
-            <p>It might, but it doesn’t promise that. Orchez organizes the work: who does what, who checks it and where things got stuck. How good the result is still depends on the AI you use and how clear the job is.</p>
+            <p>It might, but it doesn’t promise that. Today Orchez only builds from an empty folder, so it can’t open an existing project or repo yet. That’s being built now.</p>
+            <p>For new work, Orchez organizes the job: who does what, who checks it and where things got stuck. How good the result is still depends on the AI you use and how clear the job is.</p>
+          </details>
+          <details>
+            <summary>Is a team faster or cheaper than one agent?<!--#icon chevron-down 16 --></summary>
+            <p>No. A team takes longer and uses more of your plan than a single agent doing the same job. On six small bug fixes we measured, a run took about 5 times as long and cost about 4 times as much.</p>
+            <p>What the extra time buys: in every one of those runs, the team added a regression test, and a separate checker ran the work before calling it tested, instead of taking the maker’s word for it. If you want a quick fix and will check it yourself, one agent is the better tool.</p>
           </details>
           <details>
             <summary>Is this a hosted service?<!--#icon chevron-down 16 --></summary>

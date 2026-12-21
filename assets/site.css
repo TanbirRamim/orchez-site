@@ -1292,6 +1292,9 @@ html:not(.js) .tour-mobile {
   padding: 0 40px 24px 0;
   color: var(--text-2);
 }
+.faq details p:has(+ p) {
+  padding-bottom: 12px;
+}
 .faq-more {
   margin-top: 20px;
   color: var(--text-2);
