@@ -10,7 +10,7 @@ Plain HTML, CSS and a little JavaScript. There is no framework and no install st
 - `scripts/build.mjs` turns them into the files Pages serves: `index.html`, `download/index.html`, `demo/index.html` and `404.html`. Commit those built files along with the sources.
 - `platforms.json` says what works on which system. The download buttons, the platform table and the install steps all come from it.
 - `assets/platforms.mjs` renders that data. The build uses it, and `assets/os.mjs` uses it in the browser to show the visitor's own system first.
-- `demo/assets/` holds the replay bundle, built from the app in the Orchez repo. `demo/orchez-demo.mp4` is the walkthrough video.
+- `demo/assets/` holds the replay bundle, built from the app in the Orchez repo. `demo/orchez-demo-v2.mp4` (poster `demo/orchez-demo-v2-poster.jpg`) is the walkthrough video; `demo/orchez-demo.mp4` is the first one, filmed before the app redesign.
 
 ## Build
 
