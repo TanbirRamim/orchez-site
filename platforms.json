@@ -1,6 +1,6 @@
 {
   "$comment": "What works where. Edit this file, run `node scripts/build.mjs`, commit the result. Statuses: available, beta, untested, coming. See README.md.",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "releasesUrl": "https://github.com/TanbirRamim/orchez/releases",
   "sourceUrl": "https://github.com/TanbirRamim/orchez#readme",
   "kinds": {
@@ -25,7 +25,7 @@
       },
       "desktop": {
         "status": "coming",
-        "note": "Being built now. Releases will list it when it's ready.",
+        "note": "A first beta is being tested. It will be listed here when it’s ready.",
         "downloads": [
           { "label": "Apple silicon", "file": ".dmg", "url": null },
           { "label": "Intel", "file": ".dmg", "url": null }
@@ -36,13 +36,13 @@
       "id": "windows",
       "name": "Windows",
       "terminal": {
-        "status": "untested",
-        "note": "Nobody has tried it on Windows yet. It might work.",
+        "status": "beta",
+        "note": "Works on Windows 10 and 11 with Git for Windows. Every change is tested on Windows in CI. Full runs by hand are still few, so tell us how it goes.",
         "issue": "https://github.com/TanbirRamim/orchez/issues/7"
       },
       "desktop": {
         "status": "coming",
-        "note": "Planned after the macOS build.",
+        "note": "A first beta is being tested. It will be listed here when it’s ready.",
         "downloads": [
           { "label": "Installer", "file": ".exe", "url": null }
         ]
@@ -53,11 +53,11 @@
       "name": "Linux",
       "terminal": {
         "status": "beta",
-        "note": "The test suite runs on Ubuntu for every change. A full run by hand hasn't been done yet."
+        "note": "Every change is tested on Ubuntu in CI. Full runs by hand are still few."
       },
       "desktop": {
         "status": "coming",
-        "note": "Planned after the macOS build.",
+        "note": "A first beta is being tested. It will be listed here when it’s ready.",
         "downloads": [
           { "label": "AppImage", "file": ".AppImage", "url": null },
           { "label": "Debian, Ubuntu", "file": ".deb", "url": null }
